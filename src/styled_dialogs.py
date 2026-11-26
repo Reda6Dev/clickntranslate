@@ -61,28 +61,21 @@ class CenteredFramelessDialog(QtWidgets.QDialog):
 # into four separate stylesheets, so any widget outside those four got the
 # system default instead and the popups did not match each other.
 def tooltip_stylesheet(dark=None, *, use_palette=False) -> str:
-    """Use the same theme-aware surface for native tips and status popups."""
-    if dark is None:
-        dark = _uses_dark_theme()
-    background, foreground, border = (
-        ("#303030", "#f2f2f2", "#505050") if dark else
-        ("#f7f7f7", "#252525", "#c9c9c9")
-    )
+    """Use one explicit dark tooltip surface across every window."""
+    background, foreground, border = "#1E1E2E", "#F8F8F2", "#45475A"
     if QtWidgets.QApplication.instance() is not None:
         family = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.GeneralFont).family()
     else:
         family = 'Helvetica Neue' if sys.platform == 'darwin' else 'Sans Serif'
-    if use_palette:
-        background, foreground, border = 'palette(tool-tip-base)', 'palette(tool-tip-text)', 'palette(mid)'
     return f"""
     QToolTip {{
         background-color: {background};
         color: {foreground};
         border: 1px solid {border};
+        padding: 6px 8px;
         border-radius: 4px;
-        padding: 3px 6px;
         font-family: '{family}';
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 400;
         opacity: 245;
     }}
@@ -102,16 +95,24 @@ TOOLTIP_WRAP_THRESHOLD = 44
 TOOLTIP_WRAP_WIDTH = 240
 
 
+def _contains_arabic_text(value: str) -> bool:
+    return any("\u0600" <= ch <= "\u06FF" or "\u0750" <= ch <= "\u077F" or "\u08A0" <= ch <= "\u08FF" for ch in value)
+
+
 def tooltip_text(text, width: int = TOOLTIP_WRAP_WIDTH) -> str:
-    """Return tooltip markup that wraps consistently at a readable width."""
+    """Return tooltip markup that wraps consistently with clean RTL handling for Arabic."""
     value = str(text or "")
     if not value:
         return ""
-    if len(value) <= TOOLTIP_WRAP_THRESHOLD and "\n" not in value:
+    is_arabic = _contains_arabic_text(value)
+    if len(value) <= TOOLTIP_WRAP_THRESHOLD and "\n" not in value and not is_arabic:
         return value
     import html as _html
 
     escaped = _html.escape(value).replace("\n", "<br>")
+    if is_arabic:
+        max_w = max(140, int(width))
+        return f'<qt><div dir="rtl" style="max-width:{max_w}px; text-align:right;">{escaped}</div></qt>'
     return f'<qt><div style="width:{int(width)}px">{escaped}</div></qt>'
 
 
@@ -438,7 +439,9 @@ class CopyNotificationPopup(StatusPopup):
 
     def show_message(self, message, duration_ms=1800):
         self._refresh_theme()
-        self.setText('✓  ' + str(message))
+        text_val = str(message)
+        self.setLayoutDirection(QtCore.Qt.RightToLeft if _contains_arabic_text(text_val) else QtCore.Qt.LeftToRight)
+        self.setText('✓  ' + text_val)
         screen = (QtWidgets.QApplication.screenAt(QtGui.QCursor.pos())
                   or QtWidgets.QApplication.primaryScreen())
         if screen is None:
@@ -474,17 +477,17 @@ def install_tooltip_style(app=None, dark=None) -> None:
     # can accidentally turn their already scaled font into a new baseline.
     base = re.sub(r'/\* clickntranslate-scrollbars \*/.*?/\* end-clickntranslate-scrollbars \*/', '', existing, flags=re.S)
     base = re.sub(r'QToolTip\s*\{[^}]*\}', '', base).rstrip()
-    style = base + '\n' + tooltip_stylesheet(use_palette=True) + scrollbar_stylesheet()
+    style = base + '\n' + tooltip_stylesheet(True) + scrollbar_stylesheet()
     if style != existing:
         app.setStyleSheet(style)
     install_scrollbar_theme(app, _uses_dark_theme)
     palette = QtWidgets.QToolTip.palette()
-    palette.setColor(QtGui.QPalette.ToolTipBase, QtGui.QColor('#303030' if dark else '#f7f7f7'))
-    palette.setColor(QtGui.QPalette.ToolTipText, QtGui.QColor('#f2f2f2' if dark else '#252525'))
-    palette.setColor(QtGui.QPalette.Mid, QtGui.QColor('#505050' if dark else '#c9c9c9'))
+    palette.setColor(QtGui.QPalette.ToolTipBase, QtGui.QColor('#1E1E2E'))
+    palette.setColor(QtGui.QPalette.ToolTipText, QtGui.QColor('#F8F8F2'))
+    palette.setColor(QtGui.QPalette.Mid, QtGui.QColor('#45475A'))
     QtWidgets.QToolTip.setPalette(palette)
     font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.GeneralFont)
-    font.setPixelSize(max(12, round(13 * interface_scale_factor())))
+    font.setPixelSize(max(12, round(12 * interface_scale_factor())))
     font.setWeight(QtGui.QFont.Normal)
     QtWidgets.QToolTip.setFont(font)
     # Qt effects capture the private QLabel before Show/our final geometry.

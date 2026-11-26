@@ -54,8 +54,8 @@
 
 لا يحتاج التطبيق إلى تثبيت:
 
-1. افتح صفحة [أحدث إصدار (v1.8.2-ar1)](https://github.com/Reda6Dev/clickntranslate/releases/latest).
-2. حمّل الملف المضغوط `ClicknTranslate-1.8.2-ar1-windows-portable-x64.zip`.
+1. افتح صفحة [أحدث إصدار (v1.8.2-ar2)](https://github.com/Reda6Dev/clickntranslate/releases/latest).
+2. حمّل الملف المضغوط `ClicknTranslate-1.8.2-ar2-windows-portable-x64.zip`.
 3. فك الضغط في أي مجلد ثم شغّل `ClicknTranslate.exe`.
 4. من أيقونة العلم في أعلى النافذة اختر **العربية** (أو ابدأ باستخدامها مباشرة).
 

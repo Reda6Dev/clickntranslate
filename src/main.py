@@ -22,6 +22,7 @@ import subprocess
 import shutil
 import ctypes
 import asyncio
+import locale
 import threading
 import time
 import logging
@@ -218,8 +219,8 @@ DEFAULT_CONFIG = {
     "ui_scale_percent": DEFAULT_SCALE,
     "desktop_assistant_enabled": False,
     "desktop_assistant_position": None,
-    "interface_language": "en",
-    "translation_defaults_language": "en",
+    "interface_language": "ar",
+    "translation_defaults_language": "ar",
     "autostart": False,
     "autostart_backend": AUTOSTART_BACKEND,
     "translation_mode": "English",
@@ -356,8 +357,38 @@ TRANSLATION_PAIR_KEYS = (
 )
 
 
-def fresh_config(interface_language='en'):
+def detect_initial_interface_language():
+    """Choose initial UI language on first run using system locale, defaulting to Arabic."""
+    candidates = []
+    try:
+        from PyQt5.QtCore import QLocale
+        candidates.append(QLocale.system().name())
+    except Exception:
+        pass
+    try:
+        loc = locale.getlocale()[0]
+        if loc:
+            candidates.append(loc)
+    except Exception:
+        pass
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
+            loc_def = locale.getdefaultlocale()[0]
+        if loc_def:
+            candidates.append(loc_def)
+    except Exception:
+        pass
+    for item in candidates:
+        if str(item or "").lower().startswith("ar"):
+            return "ar"
+    return "ar"
+
+
+def fresh_config(interface_language=None):
     """First-run/reset defaults; every mode translates into the UI language."""
+    if interface_language is None:
+        interface_language = detect_initial_interface_language()
     language = normalize_interface_language(interface_language)
     config = dict(DEFAULT_CONFIG, interface_language=language, translation_defaults_language=language)
     source = 'ru' if language == 'en' else 'en'
@@ -1261,7 +1292,7 @@ def ensure_data_dir_and_files():
     if not os.path.exists(data_dir):
         os.makedirs(data_dir)
     config_path = os.path.join(data_dir, "config.json")
-    ensure_json_file(config_path, DEFAULT_CONFIG)
+    ensure_json_file(config_path, fresh_config())
     # copy_history.json
     copy_history_path = os.path.join(data_dir, "copy_history.json")
     ensure_json_file(copy_history_path, [])
@@ -1279,7 +1310,7 @@ def get_data_file(filename):
     file_path = os.path.join(data_dir, filename)
     # Автоматически создаём нужные json-файлы с дефолтным содержимым
     if filename == "config.json":
-        ensure_json_file(file_path, DEFAULT_CONFIG)
+        ensure_json_file(file_path, fresh_config())
     elif filename == "copy_history.json":
         ensure_json_file(file_path, [])
     elif filename == "translation_history.json":
@@ -8766,6 +8797,7 @@ class DarkThemeApp(QMainWindow):
 
         self.load_config()
         apply_ui_layout_direction(QApplication.instance(), self.current_interface_language)
+        install_tooltip_style(QApplication.instance(), True)
         QApplication.instance().setProperty(
             "buttonTooltipsEnabled", bool(self.config.get("button_tooltips_enabled", True))
         )
@@ -10868,6 +10900,7 @@ class DarkThemeApp(QMainWindow):
 
     def _on_show_status(self, text):
         from styled_dialogs import position_popup_near_cursor
+        self._status_label.setLayoutDirection(Qt.RightToLeft if _text_has_arabic(text) else Qt.LeftToRight)
         self._status_label.setText(text)
         self._status_label.adjustSize()
         position_popup_near_cursor(self._status_label)
@@ -13851,14 +13884,21 @@ if __name__ == "__main__":
 
     # Читаем конфиг
     start_minimized = False
+    initial_interface_language = None
     try:
         config_path = get_data_file("config.json")
         with open(config_path, "r", encoding="utf-8") as f:
             config = json.load(f)
             start_minimized = config.get("start_minimized", False)
+            if isinstance(config, dict) and config.get("interface_language"):
+                initial_interface_language = normalize_interface_language(config.get("interface_language"))
     except Exception:
         pass
+    if initial_interface_language is None:
+        initial_interface_language = detect_initial_interface_language()
     app = _ensure_startup_application()
+    apply_ui_layout_direction(app, initial_interface_language)
+    install_tooltip_style(app, True)
     if platform_support.IS_LINUX:
         app.setDesktopFileName(platform_support.DESKTOP_ENTRY_NAME.replace(".desktop", ""))
     app.setQuitOnLastWindowClosed(LAYOUT_EDITOR_MODE)
