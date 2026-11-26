@@ -1,6 +1,6 @@
 """Short explanations for controls without a separate help panel."""
 
-LANGUAGES = ('en', 'ru', 'es', 'de', 'fr', 'zh', 'pt', 'it')
+LANGUAGES = ('en', 'ru', 'es', 'de', 'fr', 'zh', 'pt', 'it', 'ar')
 HINTS = {
     'hover_tips': (
         'Show explanations when you hold the pointer over a control.',
@@ -122,8 +122,22 @@ HINTS = {
         'Das Hauptfenster ausblenden; Übersetzungskürzel bleiben über den Infobereich verfügbar.',
         'Masquer la fenêtre principale et garder les raccourcis de traduction actifs via la zone de notification.',
         '隐藏主窗口，通过系统托盘保留翻译快捷键。', 'Oculte a janela principal e mantenha os atalhos de tradução disponíveis na bandeja do sistema.', 'Nascondi la finestra principale e mantieni le scorciatoie per la traduzione disponibili nella barra delle applicazioni.'),
+    'retranslate_last_region': (
+        'Capture and translate the last selected screen region again (Ctrl+Shift+R).',
+        'Повторно захватить и перевести последнюю выбранную область экрана (Ctrl+Shift+R).',
+        'Capturar y traducir de nuevo la última región seleccionada (Ctrl+Shift+R).',
+        'Zuletzt ausgewählten Bildschirmbereich erneut erfassen und übersetzen (Ctrl+Shift+R).',
+        'Capturer et traduire à nouveau la dernière zone sélectionnée (Ctrl+Shift+R).',
+        '重新捕获并翻译上次选择的屏幕区域 (Ctrl+Shift+R)。',
+        'Capturar e traduzir novamente a última região selecionada (Ctrl+Shift+R).',
+        'Acquisisci e traduci di nuovo l’ultima area selezionata (Ctrl+Shift+R).',
+    ),
 }
 
 
 def control_hint(language, key):
+    if language == 'ar':
+        from i18n_ar import AR_CONTROL_HINTS
+        if key in AR_CONTROL_HINTS:
+            return AR_CONTROL_HINTS[key]
     return HINTS[key][LANGUAGES.index(language) if language in LANGUAGES else 0]

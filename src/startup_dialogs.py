@@ -50,6 +50,9 @@ TEXT = {
      'riprova.'),
 }
 
+from i18n_ar import AR_STARTUP_TEXT
+TEXT['ar'] = tuple(AR_STARTUP_TEXT)
+
 
 def replacement_dialog(language, version):
     labels = TEXT.get(language, TEXT['en'])

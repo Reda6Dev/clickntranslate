@@ -1,157 +1,105 @@
+<div dir="rtl">
+
 <p align="center">
-  <img src="src/icons/icon.png" alt="" width="72" height="72">
+  <img src="src/icons/icon.png" alt="Click'n'Translate Arabic Gaming Edition" width="76" height="76">
 </p>
 
-<h1 align="center">Click’n’Translate</h1>
-
-<a name="readme-languages"></a>
+<h1 align="center">Click’n’Translate — النسخة العربية للألعاب ومحرك Godot</h1>
 
 <p align="center">
-  <strong>English</strong> ·
-  <a href="docs/readme/README.ru.md">Русский</a> ·
-  <a href="docs/readme/README.es.md">Español</a> ·
-  <a href="docs/readme/README.de.md">Deutsch</a> ·
-  <a href="docs/readme/README.fr.md">Français</a> ·
-  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
-  <a href="docs/readme/README.pt.md">Português</a> ·
-  <a href="docs/readme/README.it.md">Italiano</a>
+  <strong>شاشتك بلغتك — ترجمة فورية لنصوص الألعاب والشاشة دون الحاجة لإعادة الكتابة</strong>
 </p>
 
-<p align="center"><strong>Your screen. Your language.</strong></p>
-<p align="center">Windows · macOS · Linux · <a href="#android">Android</a></p>
-
 <p align="center">
-  <a href="https://github.com/jabrailkhalil/clickntranslate/releases/latest"><img src="https://img.shields.io/github/v/release/jabrailkhalil/clickntranslate?style=flat&amp;label=release&amp;color=73529a" alt="Latest release"></a>
+  <a href="https://github.com/Reda6Dev/clickntranslate/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Reda6Dev/clickntranslate?style=flat&amp;label=%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&amp;color=73529a" alt="أحدث إصدار">
+  </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/jabrailkhalil/clickntranslate/releases"><img src="https://img.shields.io/github/downloads/jabrailkhalil/clickntranslate/total?style=flat&amp;label=downloads&amp;color=73529a" alt="GitHub release downloads"></a>
+  <a href="https://github.com/Reda6Dev/clickntranslate/releases">
+    <img src="https://img.shields.io/github/downloads/Reda6Dev/clickntranslate/total?style=flat&amp;label=%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84%D8%A7%D8%AA&amp;color=73529a" alt="عدد التحميلات">
+  </a>
+  &nbsp;&nbsp;
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/%D8%A7%D9%84%D8%B1%D8%AE%D8%B5%D8%A9-GPLv3-blue" alt="رخصة GNU GPLv3">
+  </a>
 </p>
 
 <p align="center">
-  <strong><a href="#download">Download</a></strong>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://translate.clickn.dev/en/">Website</a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://t.me/jabrail_digital">Telegram</a>
+  <strong><a href="#download">تحميل نسخة ويندوز المحمولة</a></strong>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#features">المميزات</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#shortcuts">الاختصارات</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#build">البناء من المصدر</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#credits">الحقوق والترخيص</a>
 </p>
 
-**Translate text from games, images and any app — without retyping it.** Capture an area, translate a selection, or follow changing text. Free and open source.
+---
 
-<p align="center">
-  <img src="docs/images/translation-demo-v2.gif" alt="Your screen. Your language." width="640">
-</p>
+## <a name="features"></a>ماذا تضيف هذه النسخة؟
 
-<a name="download"></a>
+هذه نسخة مطوّرة ومخصّصة من أداة **Click’n’Translate** موجّهة للاعبين ومطوّري الألعاب باللغة العربية، ومبنية على المشروع الأصلي للمطور **jabrailkhalil**:
 
-## Download 1.8.2
+- **تعريب كامل للواجهة + دعم اتجاه RTL التلقائي:** عند اختيار **العربية** من قائمة اللغات، تتحوّل القوائم والإعدادات والتنبيهات بالكامل إلى العربية مع تفعيل اتجاه `Right-to-Left` تلقائياً، والعودة لـ `Left-to-Right` عند اختيار أي لغة أخرى.
+- **قاموس الألعاب ومحرك Godot المدمج (`glossary_ar.json`):** تحسين تلقائي لترجمة مصطلحات الألعاب الشائعة (مثل `HP`, `MP`, `FPS`, `Boss`, `Quest`, `Checkpoint`, `Inventory`, `Cooldown`) ومصطلحات محرك Godot (مثل `Node`, `Scene`, `Signal`, `GDScript`, `Shader`, `RigidBody`, `CollisionShape`, `TileMap`, `Viewport`) إلى صياغة عربية طبيعية، مع زر تفعيل/إيقاف مباشر في **الإعدادات ← الترجمة وOCR ← قاموس الألعاب وGodot**.
+- **زر واختصار إعادة ترجمة آخر منطقة (`Ctrl+Shift+R`):** يحفظ التطبيق إحداثيات آخر منطقة حددتها على الشاشة (حتى بعد إغلاق التطبيق وفتحه مجدداً)، ويمكنك إعادة التقاطها وترجمتها بضغطة واحدة من الزر أسفل النافذة أو بالاختصار العام `Ctrl+Shift+R` دون إعادة رسم مربع التحديد في كل حوار داخل اللعبة.
+- **نافذة نتائج مريحة للعب:** تحافظ نافذة الترجمة العائمة على بقائها فوق نافذة اللعبة (`Always on Top`) مع محاذاة يمينية نظيفة للنص العربي وخط واضح.
+- **دعم جميع مزايا المشروع الأصلي:** التقاط نص الشاشة (Windows OCR / Tesseract / RapidOCR / EasyOCR)، الترجمة الحية الديناميكية فوق الألعاب، ترجمة النص المحدد، ترجمة المستندات، والعمل دون إنترنت عبر Argos أو Hy-MT أو عبر مفاتيح API خاصة بك.
 
-| Platform | Install | Portable |
-| --- | --- | --- |
-| **Windows** 10/11 · x64 | [EXE](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/Click-n-Translate-1.8.2-windows-x64-installer.exe) | [ZIP](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/Click-n-Translate-1.8.2-windows-portable-x64.zip) |
-| **macOS** 13.4+ · Apple Silicon (M1+) | [DMG](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/Click-n-Translate-1.8.2-macos-arm64.dmg) | — |
-| **macOS** 13.4+ · Intel | [DMG](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/Click-n-Translate-1.8.2-macos-x86_64.dmg) | — |
-| **Linux** · x86_64 | [AppImage](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/Click-n-Translate-1.8.2-linux-x86_64.AppImage) | [tar.gz](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/Click-n-Translate-1.8.2-linux-x86_64.tar.gz) |
-| **Android** 8.0+ · ARM64 | [APK](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/ClicknTranslate-1.8.2-arm64.apk) | — |
+---
 
-[All downloads](https://github.com/jabrailkhalil/clickntranslate/releases/latest)
+## <a name="download"></a>التحميل والتشغيل (Windows Portable)
 
-<a name="android"></a>
+لا يحتاج التطبيق إلى تثبيت:
 
-## On Android: translate without leaving your app
+1. افتح صفحة [أحدث إصدار (v1.8.2-ar1)](https://github.com/Reda6Dev/clickntranslate/releases/latest).
+2. حمّل الملف المضغوط `ClicknTranslate-1.8.2-ar1-windows-portable-x64.zip`.
+3. فك الضغط في أي مجلد ثم شغّل `ClicknTranslate.exe`.
+4. من أيقونة العلم في أعلى النافذة اختر **العربية** (أو ابدأ باستخدامها مباشرة).
 
-**A floating button for games and apps, plus text and photo translation.** The Android app runs on your phone; no computer or root access is needed.
+---
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/android-home-dark-1.8.2.png">
-    <img src="docs/images/android-home-light-1.8.2.png" alt="Android home screen with translation languages, screen capture, image and text actions" width="280">
-  </picture>
-</p>
+## <a name="shortcuts"></a>أهم اختصارات لوحة المفاتيح
 
-<p align="center"><sub>Android 1.8.2 interface, shown in Russian. Six interface languages are available.</sub></p>
-
-1. **Install the APK** on an Android 8.0+ ARM64 device. Choose the interface language, theme and translation languages.
-2. **Start screen translation.** Allow display over other apps and approve Android’s screen-sharing prompt. On Android 14+, share the entire screen to translate across apps.
-3. **Open your game or app and tap the floating button.** Read the translation over the screen. Hold the button to open its menu and choose a region or another translation mode.
-
-You can also type or paste text, share text to **Clickn** from another app, or translate a photo or screenshot from your gallery. Copy or share results and revisit local text history. Google works without a key; ML Kit offers offline translation after downloading supported language models. Additional API services use your own credentials.
-
-[Android guide](docs/ANDROID.md) · [Android source](https://github.com/jabrailkhalil/clickntranslate/tree/android)
-
-## On desktop: translate where you already are
-
-- **Games, screenshots and apps:** draw a rectangle to recognize and translate text you cannot select.
-- **Messages and documents:** translate a selection, replace a draft with its translation, or edit original and result side by side.
-- **Changing text:** follow one or more screen regions with dynamic translation. Read results over the original or in a separate area.
-- **Just need the text?** Copy recognized text from any screen area straight to the clipboard.
-
-The desktop document workspace opens TXT, Markdown, DOCX, text-based PDF, HTML and RTF. See the [Android guide](docs/ANDROID.md) for the mobile screen, text and photo workflows.
-
-## More ways to use it
-
-### Copy text from an image
-
-![Copy text from an image](docs/images/area-ocr-demo-v2.gif)
-
-### Translate selected text
-
-![Translate selected text](docs/images/selected-text-demo-v2.gif)
-
-### Translate the full screen
-
-![Translate the full screen](docs/images/fullscreen-translation-demo-v2.gif)
-
-<sub>Desktop workflow recordings; the current window design may differ.</sub>
-
-## Online, offline, or your own API
-
-**Start online** with Google, MyMemory, Lingva or LibreTranslate. **Work offline** with Argos Translate or Hy-MT after installing models. Recognize text locally with Windows OCR, Apple Vision, Tesseract, RapidOCR or EasyOCR, depending on your system.
-
-**Bring your own key** for OpenAI, Gemini, Claude, DeepL, LibreTranslate or a compatible custom API. Supported vision models can recognize and translate an image in one request when image input is enabled.
-
-Set up engines, models and API connections in **Settings → Translation and OCR → Language packages**. Choose **OCR**, **Translators** or **API**. Missing local components link directly to installation.
-
-Local OCR processes images on your device. Online services receive text; an enabled vision API also receives the selected image. Offline translation stays local after model downloads. Provider fees and limits apply. [Privacy](docs/PRIVACY.md).
-
-## Make it comfortable
-
-The desktop app has eight interface languages, light and dark themes, adjustable interface scale and a separate result-text size. Customize shortcuts and language pairs for each mode; keep optional local histories or export your settings. An optional desktop companion puts translation actions a click away.
-
-<details>
-<summary>Default desktop shortcuts</summary>
-
-| Windows shortcut | Action |
+| الإجراء | الاختصار الافتراضي |
 | --- | --- |
-| `Ctrl + Alt + T` | Translate an area |
-| `Ctrl + Alt + C` | Copy text from an area |
-| `Ctrl + Alt + F` | Translate the full screen |
-| `Ctrl + Alt + Q` | Translate selected text |
-| `Ctrl + Shift + Q` | Replace with translation |
-| `Ctrl + Alt + G` | Start or stop dynamic translation |
-| `Ctrl + Shift + Space` | Show or hide the app |
+| تحديد منطقة وترجمتها | `Ctrl+Alt+T` |
+| **إعادة ترجمة آخر منطقة فوراً** | **`Ctrl+Shift+R`** |
+| تحديد منطقة ونسخ نصها | `Ctrl+Alt+C` |
+| ترجمة الشاشة بالكامل | `Ctrl+Alt+F` |
+| الترجمة الديناميكية المستمرة للألعاب | `Ctrl+Alt+G` |
+| ترجمة النص المحدد | `Ctrl+Alt+Q` |
+| ترجمة واستبدال النص المحدد | `Ctrl+Shift+Q` |
+| إظهار / إخفاء النافذة الرئيسية | `Ctrl+Shift+Space` |
 
-Change them in **Settings → Configure hotkeys**. On Mac, use Command for Ctrl and Option for Alt. On Linux, configure the commands in your desktop environment; support depends on X11/Wayland and the compositor. [Linux guide](docs/LINUX.md).
+---
 
-</details>
+## <a name="build"></a>التشغيل والبناء من الكود المصدري
 
-## Get started on desktop
+يتطلب Python 3.12 على نظام ويندوز:
 
-1. **Install your build.** Python is included. Extract the whole archive if you choose Windows portable.
-2. **Choose a service and your languages.** For offline use, install the engine and language direction in Language packages.
-3. **Capture, select or type.** Use a shortcut or the companion, or type into the main window.
+```powershell
+git clone https://github.com/Reda6Dev/clickntranslate.git
+cd clickntranslate
+py -3.12 -m venv .venv
+.venv\Scripts\pip install -r tools\requirements\windows.txt pyinstaller
+.venv\Scripts\python src\main.py
+```
 
-Windows and Mac builds use a self-signed `jabrailkhalil` certificate. SmartScreen or Gatekeeper may prompt on first launch; the Mac app is not Apple-notarized. The [setup guide](docs/guides/setup.en.md) covers first launch and Mac Screen Recording / Accessibility permissions.
+لبناء النسخة المحمولة `.exe`:
 
-Desktop 1.8.2 downloads GitHub Releases updates inside the app. Mac/Linux 1.8.1 and earlier need this first upgrade installed manually. Protected installation locations may require manual replacement; Microsoft Store editions update through the Store.
+```powershell
+.venv\Scripts\pyinstaller tools\packaging\ClicknTranslate.spec --clean --noconfirm
+```
 
-## Help and contribute
+---
 
-[Report a problem](https://github.com/jabrailkhalil/clickntranslate/issues) · [Telegram](https://t.me/jabrail_digital) · [Setup guide](docs/guides/setup.en.md) · [Source and builds](docs/REPOSITORY_LAYOUT.md)
+## <a name="credits"></a>الحقوق والترخيص
 
-For troubleshooting, attach the ZIP from **Settings → Bug report**. It excludes clipboard contents, documents, histories and credentials. Source code is available under [GPL-3.0](LICENSE); Android development lives in the [android branch](https://github.com/jabrailkhalil/clickntranslate/tree/android).
+- المشروع الأصلي: [jabrailkhalil/clickntranslate](https://github.com/jabrailkhalil/clickntranslate) للمطور **jabrailkhalil**.
+- تطوير وتخصيص النسخة العربية للألعاب ومحرك Godot: **Reda6Dev (2026)**.
+- هذا المشروع مرخّص بموجب رخصة البرمجيات الحرة **GNU General Public License v3.0 (GPLv3)** — راجع ملف [LICENSE](LICENSE) للتفاصيل الكاملة.
 
-<details>
-<summary>Checksums and signatures</summary>
-
-The small `.sha256` release files are used automatically by desktop updates to check downloaded packages. You do not need to download them yourself. The optional [verification archive](https://github.com/jabrailkhalil/clickntranslate/releases/download/v1.8.2/Click-n-Translate-1.8.2-verification.zip) contains checksums, signatures and public certificates for manual verification. [Signing identities](docs/SIGNING_IDENTITIES.md).
-
-</details>
+</div>

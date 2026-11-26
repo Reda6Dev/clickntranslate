@@ -132,6 +132,9 @@ COPY = {
      'non vengono esportate. Il servizio cloud potrebbe addebitare costi per le richieste.'),
 }
 
+from i18n_ar import AR_SETTINGS_GUIDE_COPY
+COPY['ar'] = tuple(AR_SETTINGS_GUIDE_COPY)
+
 
 def guide_updates(language):
     c = COPY.get(language, COPY['en'])

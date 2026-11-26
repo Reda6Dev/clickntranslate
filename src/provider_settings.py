@@ -78,6 +78,15 @@ _TEXT = {
      'Inserisci la chiave API del servizio'),
 }
 
+from i18n_ar import (
+    AR_PROVIDER_TEXT,
+    AR_PROVIDER_EXTRA,
+    AR_PROVIDER_VISION_MSG,
+    AR_PROVIDER_CAPTIONS,
+    AR_PROVIDER_MODEL_PH,
+)
+_TEXT['ar'] = tuple(AR_PROVIDER_TEXT)
+
 
 def provider_text(lang, key):
     return _TEXT.get(lang, _TEXT['en'])[_KEYS.index(key)]
@@ -110,6 +119,7 @@ def refresh_provider_routing(settings):
         'pt': 'Imagens: {provider} · {model}. Um pedido; o tradutor separado é usado apenas para texto simples.',
         'it': ('Immagini: {provider} · {model}. Una richiesta; il traduttore separato viene utilizzato solo per '
          'il testo semplice.'),
+        'ar': AR_PROVIDER_VISION_MSG,
     }
     description = text.get(lang,text['en']).format(provider=BY_KEY[provider].name, model=item['model']) if direct else ''
     captions = {
@@ -119,6 +129,7 @@ def refresh_provider_routing(settings):
 
         'pt': ('Uma API: ', 'API de imagem: '),
         'it': ("Un'API: ", 'API immagine: '),
+        'ar': tuple(AR_PROVIDER_CAPTIONS),
     }
     import html
     note.setText(captions.get(lang,captions['en'])[0 if shared else 1] +
@@ -162,6 +173,8 @@ EXTRA = {
      'Immettere un ID modello nel campo Modello.',
      'API'),
 }
+
+EXTRA['ar'] = tuple(AR_PROVIDER_EXTRA)
 
 
 def connection_text(lang, index):
@@ -219,6 +232,7 @@ class ProviderSettingsPage(QWidget):
         model_placeholder = {
             'en': 'Model ID', 'ru': 'ID модели', 'es': 'ID del modelo', 'de': 'Modell-ID',
             'fr': 'ID du modèle', 'zh': '模型 ID', 'pt': 'ID do modelo', 'it': 'ID del modello',
+            'ar': AR_PROVIDER_MODEL_PH,
         }
         self.model.setPlaceholderText(model_placeholder.get(self.lang,model_placeholder['en']))
         self.labels = []

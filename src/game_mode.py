@@ -225,6 +225,9 @@ GAME_TEXT = {
                       'Wayland. Utilizza una sessione X11.'},
 }
 
+from i18n_ar import register_ar_dict, AR_GAME_TEXT
+register_ar_dict(GAME_TEXT, AR_GAME_TEXT)
+
 
 def game_text(language, key):
     texts = GAME_TEXT.get(str(language or "en"), GAME_TEXT["en"])

@@ -351,6 +351,18 @@ GUIDE_SETTING_BODIES = {
      'una visualizzazione compatta.'),
 }
 
+from i18n_ar import (
+    register_ar_dict,
+    AR_GUIDE_SETUP_INTRO,
+    AR_GUIDE_LINUX_BODIES,
+    AR_GUIDE_SETUP_LABELS,
+    AR_GUIDE_SETTING_BODIES,
+)
+GUIDE_SETUP_INTRO['ar'] = tuple(AR_GUIDE_SETUP_INTRO)
+register_ar_dict(GUIDE_LINUX_BODIES, AR_GUIDE_LINUX_BODIES)
+register_ar_dict(GUIDE_SETUP_LABELS, AR_GUIDE_SETUP_LABELS)
+GUIDE_SETTING_BODIES['ar'] = tuple(AR_GUIDE_SETTING_BODIES)
+
 
 def setup_labels(language):
     return GUIDE_SETUP_LABELS.get(language, GUIDE_SETUP_LABELS["en"])

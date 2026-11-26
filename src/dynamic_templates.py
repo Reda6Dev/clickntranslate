@@ -55,6 +55,10 @@ _COPY = {
 
 
 def text(language, key):
+    if language == 'ar':
+        from i18n_ar import AR_DYNAMIC_TEMPLATES
+        if key in AR_DYNAMIC_TEMPLATES:
+            return AR_DYNAMIC_TEMPLATES[key]
     languages = ('en', 'ru', 'es', 'de', 'fr', 'zh', 'pt', 'it')
     return _COPY[key][languages.index(language) if language in languages else 0]
 

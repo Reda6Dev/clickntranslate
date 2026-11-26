@@ -55,6 +55,15 @@ PARAGRAPH_TEXT = {
     'it': ('Unisci le righe OCR in paragrafi', 'Prima di tradurre il testo acquisito, unisce le righe di ogni paragrafo. Mantiene separati spazi visibili tra blocchi, colonne e voci degli elenchi. Utile per libri e dialoghi; disattiva per mantenere le righe originali.'),
 }
 
+from i18n_ar import (
+    AR_SETTINGS_CAT_CAPTIONS,
+    AR_SETTINGS_CAT_COMPACT,
+    AR_SETTINGS_CAT_PARAGRAPH,
+)
+CAPTIONS['ar'] = tuple(AR_SETTINGS_CAT_CAPTIONS)
+COMPACT['ar'] = tuple(AR_SETTINGS_CAT_COMPACT)
+PARAGRAPH_TEXT['ar'] = tuple(AR_SETTINGS_CAT_PARAGRAPH)
+
 
 def organize(settings, general_layout, form, updates_layout, dim_row):
     from settings_window import DropDownCombo, settings_text
@@ -197,6 +206,12 @@ def organize(settings, general_layout, form, updates_layout, dim_row):
     settings.copy_notification_checkbox.setParent(content)
     settings.copy_notification_checkbox.setFixedHeight(checkbox_height)
     grid.addWidget(settings.copy_notification_checkbox, 8, 0, 1, 3, Qt.AlignLeft)
+    glossary_flag = getattr(settings, 'gaming_godot_checkbox', None)
+    if glossary_flag is not None:
+        glossary_flag.setParent(content)
+        glossary_flag.setObjectName('settingsPageCheckbox')
+        glossary_flag.setFixedHeight(checkbox_height)
+        grid.addWidget(glossary_flag, 9, 0, 1, 3, Qt.AlignLeft)
     body.addStretch(1)
     settings.translation_action_panel = QWidget(settings.settings_updates_page)
     settings.translation_action_panel.setObjectName('settingsActionPanel')

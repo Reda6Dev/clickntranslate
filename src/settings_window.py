@@ -305,6 +305,20 @@ TRANSLATOR_GROUP_TEXT = {
     'it': {'online': 'Online', 'offline': 'Offline'},
 }
 
+from i18n_ar import (
+    register_ar_dict,
+    AR_TRANSLATOR_GROUP_TEXT,
+    AR_OCR_DETAIL_TEXT,
+    AR_TRANSLATOR_DETAIL_TEXT,
+    AR_SETTINGS_TEXT,
+    AR_HISTORY_RECORD_TEXT,
+    AR_UPDATE_TEXT,
+    AR_ENGINE_TEXT,
+    AR_LANGUAGE_MANAGER_TEXT,
+    AR_WINDOWS_OCR_RUNTIME_TEXT,
+)
+register_ar_dict(TRANSLATOR_GROUP_TEXT, AR_TRANSLATOR_GROUP_TEXT)
+
 
 def _configure_engine_group_header(combo, index, foreground="#f4f6fb"):
     header_item = combo.model().item(index)
@@ -1225,6 +1239,7 @@ OCR_DETAIL_TEXT = {
      'easyocr': 'OCR neurale locale per immagini difficili e script multipli; i modelli linguistici '
                 'selezionati devono essere installati per primi.'},
 }
+register_ar_dict(OCR_DETAIL_TEXT, AR_OCR_DETAIL_TEXT)
 
 
 def _ocr_combo_tooltip(engine, lang):
@@ -1246,6 +1261,7 @@ TRANSLATOR_DETAIL_TEXT = {
     'pt': {'google': 'rápido, preciso, precisa de internet', 'argos': 'tradução local, requer pacotes de idiomas instalados', HYMT_ENGINE_KEY: 'modelo LLM local, instalado separadamente', 'mymemory': 'API online com limite diário', 'lingva': 'proxy on-line do Google', 'libretranslate': 'servidor on-line LibreTranslate'},
     'it': {'google': 'veloce, preciso, necessita di internet', 'argos': 'traduzione locale, richiede pacchetti lingua installati', HYMT_ENGINE_KEY: 'modello LLM locale, installato separatamente', 'mymemory': 'API online con limite giornaliero', 'lingva': 'proxy online di Google', 'libretranslate': 'server LibreTranslate in linea'},
 }
+register_ar_dict(TRANSLATOR_DETAIL_TEXT, AR_TRANSLATOR_DETAIL_TEXT)
 
 
 def _translator_combo_tooltip(engine, name, kind, lang):
@@ -2920,6 +2936,14 @@ for _scale_lang, (_caption, _hint) in {
 }.items():
     SETTINGS_TEXT[_scale_lang].update(ui_scale_caption=_caption, ui_scale_edit_hint=_hint)
 
+SETTINGS_TEXT["en"].setdefault("gaming_godot_glossary", "Gaming & Godot Glossary")
+SETTINGS_TEXT["en"].setdefault(
+    "gaming_godot_glossary_tooltip",
+    "Apply specialized Gaming and Godot Engine Arabic terminology fixes automatically when translating into Arabic.",
+)
+SETTINGS_TEXT["en"].setdefault("retranslate_last_region_label", "Re-translate last region:")
+register_ar_dict(SETTINGS_TEXT, AR_SETTINGS_TEXT)
+
 
 SETTINGS_EXPORT_FORMAT = "clickntranslate-settings"
 SETTINGS_EXPORT_SCHEMA = 1
@@ -2961,6 +2985,7 @@ def _settings_import_error(error, lang):
             'zh': '设置文件无效。请选择兼容的 ClicknTranslate JSON 导出文件。',
             'pt': 'Arquivo de configurações inválido. Escolha um JSON compatível exportado pelo ClicknTranslate.',
             'it': 'File delle impostazioni non valido. Scegli un’esportazione JSON compatibile di ClicknTranslate.',
+            'ar': 'ملف الإعدادات غير صالح. اختر ملف JSON متوافقاً مصدّراً من ClicknTranslate.',
         }
         return labels.get(lang,labels['en'])
     return str(error)
@@ -3051,6 +3076,7 @@ HISTORY_RECORD_TEXT = {
     'pt': {'original': 'Original', 'translated': 'Tradução', 'copy': 'Copiar', 'delete': 'Excluir'},
     'it': {'original': 'Originale', 'translated': 'Traduzione', 'copy': 'Copia', 'delete': 'Elimina'},
 }
+register_ar_dict(HISTORY_RECORD_TEXT, AR_HISTORY_RECORD_TEXT)
 
 
 def history_record_text(lang, key):
@@ -3292,6 +3318,7 @@ UPDATE_TEXT = {
      'launch_skip': 'Salta questa versione',
      'launch_later': 'Più tardi'},
 }
+register_ar_dict(UPDATE_TEXT, AR_UPDATE_TEXT)
 
 
 ENGINE_TEXT = {
@@ -3524,6 +3551,7 @@ ENGINE_TEXT = {
      'hymt_model': 'Download del modello Hy-MT...',
      'hymt_license': 'Salvataggio della licenza Hy-MT...'},
 }
+register_ar_dict(ENGINE_TEXT, AR_ENGINE_TEXT)
 
 
 def update_text(lang, key, **values):
@@ -4336,6 +4364,8 @@ WINDOWS_OCR_RUNTIME_TEXT = {
 }
 for _runtime_lang, _runtime_values in WINDOWS_OCR_RUNTIME_TEXT.items():
     LANGUAGE_MANAGER_TEXT.setdefault(_runtime_lang, {}).update(_runtime_values)
+register_ar_dict(WINDOWS_OCR_RUNTIME_TEXT, AR_WINDOWS_OCR_RUNTIME_TEXT)
+register_ar_dict(LANGUAGE_MANAGER_TEXT, {**AR_LANGUAGE_MANAGER_TEXT, **AR_WINDOWS_OCR_RUNTIME_TEXT})
 
 
 def language_manager_text(lang, key, **values):
@@ -8190,6 +8220,7 @@ class SettingsWindow(QWidget):
 
                     'pt': 'Este arquivo de configurações é muito grande. Escolha uma exportação ClicknTranslate.',
                     'it': "Questo file delle impostazioni è troppo grande. Scegli un'esportazione ClicknTranslate.",
+                    'ar': 'ملف الإعدادات كبير جداً. اختر ملفاً مصدّراً من ClicknTranslate.',
                 }
                 raise ValueError(messages.get(lang, messages['en']))
             payload = json.loads(content.decode('utf-8-sig'))
@@ -8500,6 +8531,7 @@ class SettingsWindow(QWidget):
 
             'pt': 'Escolha um mecanismo de OCR. Motores ausentes podem ser instalados quando selecionados.',
             'it': 'Scegli un motore OCR. I motori mancanti possono essere installati quando selezionati.',
+            'ar': 'اختر محرك OCR. يمكن تثبيت المحركات غير المتوفرة عند اختيارها.',
         }
         self.ocr_engine_combo.setToolTip(tooltip_text(ocr_picker_help.get(lang, ocr_picker_help["en"])))
         self.ocr_engine_label.setToolTip(tooltip_text(ocr_picker_help.get(lang, ocr_picker_help["en"])))
@@ -8564,6 +8596,7 @@ class SettingsWindow(QWidget):
              'separadamente.'),
             'it': ('I fornitori online hanno bisogno di Internet. I provider offline installati sono elencati '
              'separatamente.'),
+            'ar': 'المترجمات المتصلة تحتاج إنترنت، والمترجمات المحلية المثبتة تظهر في قائمة مستقلة.',
         }
         picker_help = translator_picker_help.get(lang, translator_picker_help["en"])
         self.translator_combo.setToolTip(tooltip_text(picker_help))
@@ -8586,6 +8619,17 @@ class SettingsWindow(QWidget):
         self.copy_translated_checkbox.setStyleSheet("margin:0; padding:0;")
         self.copy_translated_checkbox.setFixedHeight(fixed_height)
         form_grid.addWidget(self.copy_translated_checkbox, 2, 0)
+
+        self.gaming_godot_checkbox = QCheckBox(settings_text(lang, "gaming_godot_glossary"))
+        self.gaming_godot_checkbox.setChecked(self.parent.config.get("gaming_godot_glossary", True))
+        self.gaming_godot_checkbox.setToolTip(
+            tooltip_text(settings_text(lang, "gaming_godot_glossary_tooltip"))
+        )
+        self.gaming_godot_checkbox.toggled.connect(
+            lambda state: self.auto_save_setting("gaming_godot_glossary", bool(state))
+        )
+        self.gaming_godot_checkbox.setStyleSheet("margin:0; padding:0;")
+        self.gaming_godot_checkbox.setFixedHeight(fixed_height)
 
         self.result_window_label = QLabel(settings_text(lang, "result_window_label"))
         self.result_window_label.setStyleSheet("margin:0; padding:0;")
@@ -9999,6 +10043,7 @@ class SettingsWindow(QWidget):
 
             'pt': 'Atalho ou toque duplo (Shift → Shift). Esc para limpar.',
             'it': 'Scorciatoia o doppio tocco (Maiusc → Maiusc). Esc per cancellare.',
+            'ar': 'اختصار أو نقر مزدوج (Shift ← Shift). Esc للمسح.',
         }
         return hints.get(lang, hints['en'])
 
@@ -10043,6 +10088,7 @@ class SettingsWindow(QWidget):
 
                     'pt': '{hotkey} já está em uso: {action}',
                     'it': '{hotkey} è già utilizzato: {action}',
+                    'ar': '{hotkey} مستخدم بالفعل: {action}',
                 }
                 message = messages.get(lang, messages["en"]).format(
                     hotkey=hotkey, action=settings_text(lang, label).rstrip(":"))
@@ -10621,6 +10667,7 @@ class SettingsWindow(QWidget):
         autostart_enabled = self._apply_startup_checkbox()
         self.parent.config["autostart"] = autostart_enabled
         self.parent.config["copy_translated_text"] = self.copy_translated_checkbox.isChecked()
+        self.parent.config["gaming_godot_glossary"] = self.gaming_godot_checkbox.isChecked()
         self.parent.config["copy_history"] = self.copy_history_checkbox.isChecked()
         self.parent.config["history"] = self.history_checkbox.isChecked()
         self.parent.config["start_minimized"] = self.start_minimized_checkbox.isChecked()

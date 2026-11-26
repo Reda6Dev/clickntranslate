@@ -71,6 +71,8 @@ OCR_UI_TEXT = {
         "swap_languages": "Swap languages",
         "source_language": "Recognition language",
         "target_language": "Translation language",
+        "no_last_region_title": "No previous capture region",
+        "no_last_region_info": "No screen region has been captured yet. Use Translate Area first, then press Ctrl+Shift+R to re-translate it.",
     },
     "ru": {
         "tess_download_data": "Tesseract: скачиваю языковой пакет {language}...", "tess_downloading": "Tesseract: скачиваю {language}... {percent}%",
@@ -311,6 +313,9 @@ OCR_UI_TEXT = {
      'source_language': 'Lingua di riconoscimento',
      'target_language': 'Lingua di traduzione'},
 }
+
+from i18n_ar import register_ar_dict, AR_OCR_UI_TEXT
+register_ar_dict(OCR_UI_TEXT, AR_OCR_UI_TEXT)
 
 
 def ocr_ui_text(lang, key, **values):
@@ -3614,6 +3619,39 @@ class EasyOCRWorker(QtCore.QThread):
         self.result_ready.emit(text)
 
 
+_LAST_CAPTURE_REGION = None
+
+
+def _save_last_capture_region(target_screen, global_rect):
+    """Remember the most recent captured global rectangle for one-click re-translation."""
+    global _LAST_CAPTURE_REGION
+    if global_rect is None or global_rect.isNull() or global_rect.width() < 5 or global_rect.height() < 5:
+        return
+    payload = {
+        "x": int(global_rect.x()),
+        "y": int(global_rect.y()),
+        "w": int(global_rect.width()),
+        "h": int(global_rect.height()),
+        "screen": target_screen.name() if target_screen is not None else "",
+    }
+    _LAST_CAPTURE_REGION = dict(payload)
+    _write_ocr_config_updates({"last_capture_region": payload})
+
+
+def get_last_capture_region():
+    """Return the saved global QRect of the last capture region, or None."""
+    data = _LAST_CAPTURE_REGION or get_cached_ocr_config().get("last_capture_region")
+    if not isinstance(data, dict):
+        return None
+    try:
+        x, y, w, h = int(data["x"]), int(data["y"]), int(data["w"]), int(data["h"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if w < 5 or h < 5:
+        return None
+    return QtCore.QRect(x, y, w, h)
+
+
 class ScreenCaptureOverlay(QWidget):
     def __init__(self, mode="ocr", defer_show=False):
         super().__init__()
@@ -4736,12 +4774,15 @@ class ScreenCaptureOverlay(QWidget):
         except Exception as e:
             logging.warning(f"[OCR:{session_id}] Could not persist failed OCR artifacts: {e}")
 
-    def capture_and_copy(self, rect):
+    def capture_and_copy(self, rect, global_rect_override=None):
         session_id = getattr(self, "_session_id", "unknown")
         # rect — в локальных координатах overlay-виджета
-        global_top_left = self.mapToGlobal(rect.topLeft())
-        global_bottom_right = self.mapToGlobal(rect.bottomRight())
-        global_rect = QtCore.QRect(global_top_left, global_bottom_right)
+        if global_rect_override is not None:
+            global_rect = QtCore.QRect(global_rect_override)
+        else:
+            global_top_left = self.mapToGlobal(rect.topLeft())
+            global_bottom_right = self.mapToGlobal(rect.bottomRight())
+            global_rect = QtCore.QRect(global_top_left, global_bottom_right)
 
         logging.info(
             f"[OCR:{session_id}] capture_and_copy start; "
@@ -4790,6 +4831,7 @@ class ScreenCaptureOverlay(QWidget):
             self._ocr_in_progress = False
             return
 
+        _save_last_capture_region(target_screen, global_rect)
         self._last_ocr_raw_capture = screenshot.copy()
         notify_current_activity('busy', f'ocr:{id(self)}')
         self._last_ocr_capture_meta = {
@@ -5444,6 +5486,42 @@ def run_screen_capture(mode="ocr"):
             app.exec_()
         else:
             get_or_show_overlay(mode)
+    except Exception:
+        release_mode(mode_name)
+        raise
+
+
+def retranslate_last_region():
+    """Capture and translate the last selected screen region immediately."""
+    from mode_coordinator import release_mode, request_mode
+
+    saved_rect = get_last_capture_region()
+    config = get_cached_ocr_config()
+    lang = config.get("interface_language", "en")
+    if saved_rect is None:
+        QMessageBox.information(
+            None,
+            ocr_ui_text(lang, "no_last_region_title"),
+            ocr_ui_text(lang, "no_last_region_info"),
+        )
+        return False
+
+    mode_name = "capture:translate"
+    if not request_mode(mode_name, stop_screen_capture_modes):
+        return False
+    app = QApplication.instance()
+    try:
+        if app is None:
+            app = QApplication([])
+            install_qt_exception_guard()
+        ov = ScreenCaptureOverlay("translate", defer_show=True)
+        ov._freeze_screen_on_ocr = False
+        ov._ocr_in_progress = True
+        _ACTIVE_OVERLAYS["translate"] = ov
+        _OVERLAY_POOL["translate"] = None
+        local_rect = QtCore.QRect(0, 0, saved_rect.width(), saved_rect.height())
+        ov.capture_and_copy(local_rect, global_rect_override=saved_rect)
+        return True
     except Exception:
         release_mode(mode_name)
         raise

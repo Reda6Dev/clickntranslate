@@ -264,6 +264,9 @@ for _key, _values in _SECTIONS.items():
     for _language, _value in zip(('en', 'ru', 'es', 'de', 'fr', 'zh', 'pt', 'it'), _values):
         ASSISTANT_TEXT[_language][_key] = _value
 
+from i18n_ar import register_ar_dict, AR_ASSISTANT_TEXT
+register_ar_dict(ASSISTANT_TEXT, AR_ASSISTANT_TEXT)
+
 
 def assistant_text(language, key):
     return ASSISTANT_TEXT.get(language, ASSISTANT_TEXT['en']).get(key, ASSISTANT_TEXT['en'].get(key, key))

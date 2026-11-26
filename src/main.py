@@ -171,6 +171,7 @@ INTERFACE_LANGUAGE_OPTIONS = [
     {"code": "zh", "name": "中文", "icon": "icons/Chinese_flag.png"},
     {"code": "pt", "name": "Português", "icon": "icons/Portuguese_flag.png"},
     {"code": "it", "name": "Italiano", "icon": "icons/Italian_flag.png"},
+    {"code": "ar", "name": "العربية", "icon": "icons/Arabic_flag.png"},
 ]
 INTERFACE_LANGUAGE_BY_CODE = {item["code"]: item for item in INTERFACE_LANGUAGE_OPTIONS}
 
@@ -281,6 +282,9 @@ DEFAULT_CONFIG = {
     "translation_result_font_size": "medium",
     "game_translate_hotkey": DEFAULT_GAME_HOTKEY,
     "toggle_window_hotkey": DEFAULT_TOGGLE_WINDOW_HOTKEY,
+    "retranslate_last_region_hotkey": "Ctrl+Shift+R",
+    "gaming_godot_glossary": True,
+    "last_capture_region": None,
     "hotkey_defaults_revision": HOTKEY_DEFAULTS_REVISION,
     # Modes whose result window is suppressed; the translation is copied instead.
     # Empty by default: every action shows the window until the user turns one
@@ -484,6 +488,40 @@ def get_interface_language_option(language_code):
         normalize_interface_language(language_code),
         INTERFACE_LANGUAGE_BY_CODE[DEFAULT_CONFIG["interface_language"]],
     )
+
+
+def apply_ui_layout_direction(app=None, language_code=None):
+    """Switch application layout direction automatically between RTL (Arabic) and LTR."""
+    instance = app or QApplication.instance()
+    if instance is None:
+        return
+    code = normalize_interface_language(language_code)
+    direction = Qt.RightToLeft if code == "ar" else Qt.LeftToRight
+    if instance.layoutDirection() != direction:
+        instance.setLayoutDirection(direction)
+
+
+def _text_has_arabic(text):
+    return any("\u0600" <= ch <= "\u06FF" or "\u0750" <= ch <= "\u077F" or "\u08A0" <= ch <= "\u08FF" for ch in (text or ""))
+
+
+def apply_arabic_text_presentation(editor, *, target_code="", ui_lang="", text=""):
+    """Apply clean RTL alignment and readable typography for Arabic translation results."""
+    if editor is None:
+        return
+    tgt = str(target_code or "").lower().split("-")[0]
+    is_ar = (tgt == "ar") or (not tgt and str(ui_lang or "").lower() == "ar") or _text_has_arabic(text)
+    doc = editor.document()
+    opt = doc.defaultTextOption()
+    opt.setTextDirection(Qt.RightToLeft if is_ar else Qt.LeftToRight)
+    opt.setAlignment((Qt.AlignRight if is_ar else Qt.AlignLeft) | Qt.AlignTop)
+    doc.setDefaultTextOption(opt)
+    editor.setLayoutDirection(Qt.RightToLeft if is_ar else Qt.LeftToRight)
+    if is_ar:
+        font = editor.font()
+        if font.family() in ("", "MS Shell Dlg 2"):
+            font.setFamily("Segoe UI")
+            editor.setFont(font)
 
 
 def apply_windows_dark_frame(widget, enabled=True):
@@ -1634,7 +1672,8 @@ INTERFACE_TEXT = {
         "argos_installing": "Installing Argos package {pair}…",
         "argos_canceling": "Canceling Argos package installation…",
         "argos_install_cancelled": "Argos package installation was canceled.",
-        "install_argos_packages_hint": "Install the required Argos direction in Settings → Language packages → Argos."
+        "install_argos_packages_hint": "Install the required Argos direction in Settings → Language packages → Argos.",
+        "retranslate_last_region": "Re-translate last region",
     },
     "ru": {
         "title": "Click'n'Translate",
@@ -2441,6 +2480,9 @@ for _doc_language, _doc_cancel_text in {
     'it': ('Interrompi', 'Interruzione dopo la richiesta corrente…', 'La traduzione è stata interrotta'),
 }.items():
     DOCUMENT_TEXT[_doc_language].update(zip(('cancel_translation', 'canceling_translation', 'translation_canceled'), _doc_cancel_text))
+
+from i18n_ar import register_ar_dict as _register_ar_dict, AR_DOCUMENT_TEXT as _AR_DOCUMENT_TEXT
+_register_ar_dict(DOCUMENT_TEXT, _AR_DOCUMENT_TEXT)
 
 
 def doc_text(lang, key):
@@ -3321,6 +3363,9 @@ for _guide_lang, _bodies in {
     for _key, _body in zip(('settings_page_main', 'settings_page_updates', 'actions_panel'), _bodies):
         _title = GUIDE_TOUR_EXTRAS[_guide_lang][_key][0]
         GUIDE_TOUR_EXTRAS[_guide_lang][_key] = (_title, _body)
+
+from i18n_ar import AR_GUIDE_TOUR_EXTRAS as _AR_GUIDE_TOUR_EXTRAS
+_register_ar_dict(GUIDE_TOUR_EXTRAS, _AR_GUIDE_TOUR_EXTRAS)
 
 from settings_guide_content import guide_updates, COPY as SETTINGS_GUIDE_COPY
 for _guide_language in GUIDE_TOUR_EXTRAS:
@@ -4365,6 +4410,9 @@ HELP_EXTRA_CONTENT = {
        'testo venga archiviato localmente.'])],
 }
 
+from i18n_ar import AR_HELP_CONTENT as _AR_HELP_CONTENT
+HELP_CONTENT["ar"] = [tuple(item) if isinstance(item, (list, tuple)) else item for item in _AR_HELP_CONTENT]
+
 from settings_guide_content import update_help as _update_settings_help
 _update_settings_help(HELP_CONTENT)
 
@@ -5207,6 +5255,9 @@ for _lang, _label in {
 }.items():
     TRANSLATION_RESULT_DIALOG_TEXT[_lang]['live_translation'] = _label + '...'
 
+from i18n_ar import AR_TRANSLATION_RESULT_DIALOG_TEXT as _AR_TRANSLATION_RESULT_DIALOG_TEXT
+_register_ar_dict(TRANSLATION_RESULT_DIALOG_TEXT, _AR_TRANSLATION_RESULT_DIALOG_TEXT)
+
 
 def _translation_progress_message(label, done=0, total=0):
     # Keep the whole line empty until a multi-part request reports progress.
@@ -5260,6 +5311,7 @@ def _update_translation_editor(editor, text, *, reset=False):
             cursor.insertText(text)
         cursor.endEditBlock()
     scroll.setValue((scroll.maximum() if following_end else position) if append else 0)
+    apply_arabic_text_presentation(editor, text=text)
 
 
 class _ResultWindowOutsideCloseFilter(QtCore.QObject):
@@ -5462,6 +5514,7 @@ class TranslationResultDialog(QDialog):
         self._fill_target_combo(self.target_code)
         self.source_edit = self._text_editor("translationSourceText", self.source_text, self.text["source_placeholder"])
         self.text_edit = self._text_editor("translationResultText", self.translated_text, self.text["result_placeholder"])
+        apply_arabic_text_presentation(self.text_edit, target_code=self.target_code, ui_lang=self.lang, text=self.translated_text)
         self.source_text = self.source_edit.toPlainText()
         self.translated_text = self.text_edit.toPlainText()
         self.source_panel = self._editor_panel(self.text["source_tab"], self.source_combo, self.source_edit)
@@ -5585,6 +5638,7 @@ class TranslationResultDialog(QDialog):
 
             'pt': 'Provedor apenas para esta janela. As configurações globais permanecem inalteradas.',
             'it': 'Provider solo per questa finestra. Le impostazioni globali rimangono invariate.',
+            'ar': __import__('i18n_ar').AR_RESULT_ENGINE_HINT,
         }
         self.engine_combo.setToolTip(tooltip_text(hints.get(self.lang, hints['en'])))
 
@@ -8289,6 +8343,43 @@ MAIN_HOTKEY_COMPACT_CAPTIONS = {
      'recognition': 'Riconoscimento del testo'},
 }
 
+from i18n_ar import (
+    AR_INTERFACE_TEXT as _AR_INTERFACE_TEXT,
+    AR_HOTKEY_ERROR_TEXT as _AR_HOTKEY_ERROR_TEXT,
+    AR_PROVIDER_GROUP_TEXT as _AR_PROVIDER_GROUP_TEXT,
+    AR_WELCOME_TEXT as _AR_WELCOME_TEXT,
+    AR_GUIDE_TEXT as _AR_GUIDE_TEXT,
+    AR_HELP_INTRO as _AR_HELP_INTRO,
+    AR_HELP_EXTRA_CONTENT as _AR_HELP_EXTRA_CONTENT,
+    AR_BUG_REPORT_HELP_CONTENT as _AR_BUG_REPORT_HELP_CONTENT,
+    AR_LANGUAGE_PACKAGE_HELP_CONTENT as _AR_LANGUAGE_PACKAGE_HELP_CONTENT,
+    AR_DOCUMENT_HELP_CONTENT as _AR_DOCUMENT_HELP_CONTENT,
+    AR_HELP_ACTION_TEXT as _AR_HELP_ACTION_TEXT,
+    AR_ARGOS_PACKAGE_DIALOG_TEXT as _AR_ARGOS_PACKAGE_DIALOG_TEXT,
+    AR_ARGOS_ERROR_DIALOG_TEXT as _AR_ARGOS_ERROR_DIALOG_TEXT,
+    AR_HOTKEY_LANGUAGE_TEXT as _AR_HOTKEY_LANGUAGE_TEXT,
+    AR_MAIN_HOTKEY_TOOLTIPS as _AR_MAIN_HOTKEY_TOOLTIPS,
+    AR_HOTKEY_SETTINGS_PROMPT_TEXT as _AR_HOTKEY_SETTINGS_PROMPT_TEXT,
+    AR_MAIN_HOTKEY_COMPACT_CAPTIONS as _AR_MAIN_HOTKEY_COMPACT_CAPTIONS,
+)
+_register_ar_dict(INTERFACE_TEXT, _AR_INTERFACE_TEXT)
+_register_ar_dict(HOTKEY_ERROR_TEXT, _AR_HOTKEY_ERROR_TEXT)
+_register_ar_dict(PROVIDER_GROUP_TEXT, _AR_PROVIDER_GROUP_TEXT)
+_register_ar_dict(WELCOME_TEXT, _AR_WELCOME_TEXT)
+_register_ar_dict(GUIDE_TEXT, _AR_GUIDE_TEXT)
+HELP_INTRO["ar"] = _AR_HELP_INTRO
+HELP_EXTRA_CONTENT["ar"] = [tuple(x) if isinstance(x, (list, tuple)) else x for x in _AR_HELP_EXTRA_CONTENT]
+BUG_REPORT_HELP_CONTENT["ar"] = [tuple(x) if isinstance(x, (list, tuple)) else x for x in _AR_BUG_REPORT_HELP_CONTENT]
+LANGUAGE_PACKAGE_HELP_CONTENT["ar"] = [tuple(x) if isinstance(x, (list, tuple)) else x for x in _AR_LANGUAGE_PACKAGE_HELP_CONTENT]
+DOCUMENT_HELP_CONTENT["ar"] = [tuple(x) if isinstance(x, (list, tuple)) else x for x in _AR_DOCUMENT_HELP_CONTENT]
+_register_ar_dict(HELP_ACTION_TEXT, _AR_HELP_ACTION_TEXT)
+_register_ar_dict(ARGOS_PACKAGE_DIALOG_TEXT, _AR_ARGOS_PACKAGE_DIALOG_TEXT)
+_register_ar_dict(ARGOS_ERROR_DIALOG_TEXT, _AR_ARGOS_ERROR_DIALOG_TEXT)
+_register_ar_dict(HOTKEY_LANGUAGE_TEXT, _AR_HOTKEY_LANGUAGE_TEXT)
+_register_ar_dict(MAIN_HOTKEY_TOOLTIPS, _AR_MAIN_HOTKEY_TOOLTIPS)
+_register_ar_dict(HOTKEY_SETTINGS_PROMPT_TEXT, _AR_HOTKEY_SETTINGS_PROMPT_TEXT)
+_register_ar_dict(MAIN_HOTKEY_COMPACT_CAPTIONS, _AR_MAIN_HOTKEY_COMPACT_CAPTIONS)
+
 
 def main_hotkey_compact_caption(language, action):
     language = normalize_interface_language(language)
@@ -8674,6 +8765,7 @@ class DarkThemeApp(QMainWindow):
         self._init_status_tooltip()
 
         self.load_config()
+        apply_ui_layout_direction(QApplication.instance(), self.current_interface_language)
         QApplication.instance().setProperty(
             "buttonTooltipsEnabled", bool(self.config.get("button_tooltips_enabled", True))
         )
@@ -8856,6 +8948,22 @@ class DarkThemeApp(QMainWindow):
                 hotkey_id=7,
             )
             self.game_translate_hotkey_thread.start()
+
+        retranslate_last_region_hotkey = (
+            "" if platform_support.IS_LINUX or not services
+            else self.config.get("retranslate_last_region_hotkey", "Ctrl+Shift+R")
+        )
+        if retranslate_last_region_hotkey:
+            self.retranslate_last_region_hotkey_thread = HotkeyListenerThread(
+                retranslate_last_region_hotkey,
+                self.launch_retranslate_last_region,
+                hotkey_id=8,
+            )
+            self.retranslate_last_region_hotkey_thread.start()
+
+        self.retranslate_last_region_shortcut = QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl+Shift+R"), self)
+        self.retranslate_last_region_shortcut.setContext(Qt.ApplicationShortcut)
+        self.retranslate_last_region_shortcut.activated.connect(self.launch_retranslate_last_region)
 
         self.HotkeyListenerThread = HotkeyListenerThread
 
@@ -10683,6 +10791,23 @@ class DarkThemeApp(QMainWindow):
             if not self.config.get("keep_visible_on_ocr", False):
                 self.hide()
 
+    def launch_retranslate_last_region(self):
+        if not self._ensure_capture_permission():
+            return
+        logging.info("launch_retranslate_last_region called")
+        try:
+            from ocr import get_last_capture_region, retranslate_last_region
+            if get_last_capture_region() is None:
+                retranslate_last_region()
+                return
+            if not self.config.get("keep_visible_on_ocr", False):
+                self.hide()
+                QTimer.singleShot(120, retranslate_last_region)
+            else:
+                retranslate_last_region()
+        except Exception as e:
+            logging.exception("Error launching retranslate_last_region: %s", e)
+
     def launch_fullscreen_translate(self):
         if not self._ensure_capture_permission():
             return
@@ -11000,6 +11125,7 @@ class DarkThemeApp(QMainWindow):
             ("translate_replace_selection_hotkey_thread", "translate_replace_selection_hotkey", self.launch_translate_replace_selection, 6),
             ("toggle_window_hotkey_thread", "toggle_window_hotkey", self.toggle_window_visibility, 5),
             ("game_translate_hotkey_thread", "game_translate_hotkey", self.launch_game_translate, 7),
+            ("retranslate_last_region_hotkey_thread", "retranslate_last_region_hotkey", self.launch_retranslate_last_region, 8),
         )
         for attribute, _key, _callback, _hotkey_id in bindings:
             thread = getattr(self, attribute, None)
@@ -11432,6 +11558,14 @@ class DarkThemeApp(QMainWindow):
 
     def refresh_interface_language_ui(self):
         lang = self.current_interface_language
+        apply_ui_layout_direction(QApplication.instance(), lang)
+        retranslate_btn = getattr(self, "retranslate_last_region_button", None)
+        if isinstance(retranslate_btn, QPushButton):
+            try:
+                retranslate_btn.setText(ui_text(lang, "retranslate_last_region"))
+                retranslate_btn.setToolTip(tooltip_text(control_hint(lang, "retranslate_last_region")))
+            except RuntimeError:
+                self.retranslate_last_region_button = None
         if hasattr(self, "title_bar"):
             self.title_bar.setText(INTERFACE_TEXT[lang]["title"])
         if hasattr(self, "flag_button"):
@@ -12288,6 +12422,7 @@ class DarkThemeApp(QMainWindow):
         self.main_result_view.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.main_result_view.setAccessibleName(result_labels['result_tab'])
         self.main_result_view.setPlaceholderText(result_labels['result_placeholder'])
+        apply_arabic_text_presentation(self.main_result_view, target_code=self.config.get('main_translation_target_language', ''), ui_lang=self.current_interface_language)
         result_layout.addWidget(self.main_result_view, 0, 0)
         self.main_result_actions = QWidget(self.main_composer)
         self.main_result_actions.setFixedWidth(34)
@@ -12541,14 +12676,29 @@ class DarkThemeApp(QMainWindow):
         footer_layout.setColumnStretch(2, 1)
         footer_layout.addWidget(engine_status_panel, 0, 0)
 
-        # Кнопка старт (shadow mode) в самом низу
+        # Кнопка старт (shadow mode) + إعادة ترجمة آخر منطقة
         start_text = ui_text(self.current_interface_language, "shadow_mode")
         self.start_button = QPushButton(start_text)
         # Secondary: it sends the window away, which is not what someone opening
         # this window came to do. It used to be the only filled button here.
         self.start_button.setObjectName("mainShadowButton")
         self.start_button.setToolTip(tooltip_text(control_hint(self.current_interface_language, 'shadow_mode')))
-        footer_layout.addWidget(self.start_button, 0, 1)
+
+        retranslate_text = ui_text(self.current_interface_language, "retranslate_last_region")
+        self.retranslate_last_region_button = QPushButton(retranslate_text)
+        self.retranslate_last_region_button.setObjectName("mainShadowButton")
+        self.retranslate_last_region_button.setToolTip(
+            tooltip_text(control_hint(self.current_interface_language, "retranslate_last_region"))
+        )
+        self.retranslate_last_region_button.clicked.connect(self.launch_retranslate_last_region)
+
+        footer_actions = QWidget(self.main_footer)
+        footer_actions_layout = QHBoxLayout(footer_actions)
+        footer_actions_layout.setContentsMargins(0, 0, 0, 0)
+        footer_actions_layout.setSpacing(8)
+        footer_actions_layout.addWidget(self.start_button)
+        footer_actions_layout.addWidget(self.retranslate_last_region_button)
+        footer_layout.addWidget(footer_actions, 0, 1)
         ocr_summary.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         footer_layout.addWidget(ocr_summary, 0, 2)
         self.main_layout.addWidget(self.main_footer)

@@ -57,6 +57,15 @@ _RUNTIME = {
     'it': 'Impossibile avviareArgos. Controlla la sua installazione o scegli un altro traduttore.',
 }
 
+from i18n_ar import (
+    AR_TRANSLATION_AVAIL_TEXT,
+    AR_TRANSLATION_AVAIL_DOWNLOAD,
+    AR_TRANSLATION_AVAIL_RUNTIME,
+)
+_TEXT['ar'] = tuple(AR_TRANSLATION_AVAIL_TEXT)
+_DOWNLOAD['ar'] = AR_TRANSLATION_AVAIL_DOWNLOAD
+_RUNTIME['ar'] = AR_TRANSLATION_AVAIL_RUNTIME
+
 
 def recovery_text(language, key):
     return _TEXT.get(language, _TEXT['en'])[_KEYS.index(key)]

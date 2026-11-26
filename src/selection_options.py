@@ -25,6 +25,9 @@ TEXT = {
      'alla selezione o automaticamente. Utilizza il traduttore selezionato e le lingue di selezione.'),
 }
 
+from i18n_ar import AR_SELECTION_TEXT
+TEXT['ar'] = tuple(AR_SELECTION_TEXT)
+
 
 class SelectionTriggerControl(QWidget):
     def __init__(self, owner, parent=None):

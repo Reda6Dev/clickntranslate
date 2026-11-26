@@ -442,3 +442,6 @@ EXTRA_NAMES = {'en': {'af': 'Afrikaans',
      'cy': 'Gallese',
      'th': 'Tailandese'},
 }
+
+from i18n_ar import register_ar_dict, AR_EXTRA_NAMES
+register_ar_dict(EXTRA_NAMES, AR_EXTRA_NAMES)

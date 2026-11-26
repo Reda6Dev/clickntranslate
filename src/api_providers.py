@@ -84,6 +84,7 @@ def display_error(error, lang):
             'it': ('Usa un indirizzo API HTTPS. HTTP è consentito solo per localhost.',
                    'Usa l’indirizzo ufficiale del servizio oppure scegli Custom API.',
                    'Usa l’indirizzo ufficiale dell’API DeepL Free o Pro.'),
+            'ar': tuple(__import__('i18n_ar').AR_API_PROVIDER_LABELS),
         }
         return labels.get(lang,labels['en'])[address_index]
     messages = {
@@ -139,6 +140,7 @@ def display_error(error, lang):
          "La connessione API è scaduta o non è riuscita. Controlla l'indirizzo e la rete.",
          "Abilita l'input di immagini per questo modello nelle connessioni API.",
          'Il modello ha restituito un risultato incompleto o non valido. Prova una selezione più piccola.'),
+        'ar': tuple(__import__('i18n_ar').AR_API_PROVIDER_MESSAGES),
     }
     raw = str(error)
     checks = ('Add an API key', 'Set the model', 'API key rejected', 'API quota', 'API connection', 'Enable image input')

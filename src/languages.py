@@ -82,6 +82,10 @@ AUTO_LANGUAGE_NAMES = {
     'it': 'Rileva la lingua',
 }
 
+from i18n_ar import register_ar_dict, AR_LOCALIZED_LANGUAGE_NAMES, AR_AUTO_LANGUAGE_NAME
+register_ar_dict(LOCALIZED_LANGUAGE_NAMES, AR_LOCALIZED_LANGUAGE_NAMES)
+AUTO_LANGUAGE_NAMES['ar'] = AR_AUTO_LANGUAGE_NAME
+
 
 def supports_auto_source(engine):
     """Text detection is a provider capability, not an OCR language."""

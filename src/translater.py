@@ -1461,10 +1461,21 @@ def translate_text(
 
     # Check translation cache first
     cache = _TranslationCache(source_code, target_code)
+
+    def _apply_ar_glossary_if_enabled(translated_value):
+        cfg = config if isinstance(config, dict) else get_cached_config()
+        if not cfg.get("gaming_godot_glossary", True):
+            return translated_value
+        tgt_base = str(target_code or "").lower().split("-")[0]
+        if tgt_base != "ar":
+            return translated_value
+        from glossary_ar import apply_gaming_godot_glossary
+        return apply_gaming_godot_glossary(text, translated_value, enabled=True, target_lang=target_code)
+
     cached = cache.get(text, engine)
     if cached:
         print(f"Using cached translation ({len(text)} chars)")
-        return cached
+        return _apply_ar_glossary_if_enabled(cached)
 
     online_engines = ['google', 'lingva', 'mymemory', 'libretranslate']
 
@@ -1480,9 +1491,9 @@ def translate_text(
         raise ValueError(f"Unknown engine: {name}")
 
     def _cache_and_return(result, actual_engine=None):
-        """Save translation to cache and return."""
+        """Save raw translation to cache and apply Arabic glossary if enabled."""
         cache.save(text, result, actual_engine or engine)
-        return result
+        return _apply_ar_glossary_if_enabled(result)
 
     if engine == HYMT_ENGINE_KEY:
         return _cache_and_return(hymt_translate(text, source_code, target_code, status_callback=status_callback,

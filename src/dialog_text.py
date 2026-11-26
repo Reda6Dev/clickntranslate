@@ -4,7 +4,7 @@ import sys
 from PyQt5.QtWidgets import QApplication
 
 
-LANGUAGES = ('en', 'ru', 'es', 'de', 'fr', 'zh', 'pt', 'it')
+LANGUAGES = ('en', 'ru', 'es', 'de', 'fr', 'zh', 'pt', 'it', 'ar')
 _ACTIONS = {
     'Swap languages': ('Swap languages', 'Поменять языки', 'Intercambiar idiomas', 'Sprachen tauschen',
                        'Inverser les langues', '交换语言', 'Trocar idiomas', 'Scambia lingue'),
@@ -62,5 +62,9 @@ def dialog_language(widget=None):
 
 
 def dialog_action_text(widget, action):
+    lang = dialog_language(widget)
+    if lang == 'ar':
+        from i18n_ar import AR_DIALOG_ACTIONS
+        return AR_DIALOG_ACTIONS.get(action, action)
     labels = _ACTIONS.get(action)
-    return labels[LANGUAGES.index(dialog_language(widget))] if labels is not None else action
+    return labels[LANGUAGES.index(lang)] if labels is not None else action

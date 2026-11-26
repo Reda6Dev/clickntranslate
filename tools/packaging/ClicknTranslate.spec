@@ -41,9 +41,14 @@ if _engine_python:
         )
 
 
-gui_datas = [(str(_SOURCE_ROOT / 'icons'), 'icons')]
+gui_datas = [
+    (str(_SOURCE_ROOT / 'icons'), 'icons'),
+    (str(_SOURCE_ROOT / 'glossary_ar.json'), '.'),
+]
 gui_binaries = []
 gui_hiddenimports = [
+    'i18n_ar',
+    'glossary_ar',
     'winrt.windows.media.ocr',
     'winrt.windows.globalization',
     'winrt.windows.graphics.imaging',
