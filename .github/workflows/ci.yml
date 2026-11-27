@@ -1,3 +1,4 @@
+# Android debug build and verification workflow
 name: CI
 
 on:
