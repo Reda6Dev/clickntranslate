@@ -283,6 +283,7 @@
     <string name="settings_app_lang_follow_system">Suivre le système</string>
     <string name="settings_app_lang_zh">简体中文</string>
     <string name="settings_app_lang_en">changements climatiques</string>
+    <string name="settings_app_lang_ar">العربية</string>
     <string name="settings_app_lang_hint">Vous pouvez également le modifier dans Paramètres du système → Applications → Langue.</string>
     <string name="settings_baidu_image_limit_hint">Limites d\'image: côté le plus long ≤ 4096px / côté le plus court ≥ 15px, rapport d\'aspect 1:4–4:1, base64 &lt; 4MB. Le préprocessus 2× haut de gamme double la taille de l\'image — les régions de capture étroites ou énormes frappent facilement erreur 216202.</string>
     <string name="settings_section_theme_mode">Thème</string>

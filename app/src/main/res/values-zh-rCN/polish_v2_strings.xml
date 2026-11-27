@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library_modes_intro">选择适合你的功能。每种模式独立工作，关闭后你的记录仍会保留。</string>
+    <string name="library_gaming_godot_pack">游戏与 Godot 术语表</string>
+    <string name="library_gaming_godot_pack_body">内置常用游戏界面术语与 Godot 引擎概念的阿拉伯语专业词汇（Node、Scene、Signal、GDScript、HUD、FPS）。</string>
     <string name="library_terms_mode">我的术语</string>
     <string name="library_terms_body">为人名和常用术语指定译法。例如，让游戏角色的名字保持一致。</string>
     <string name="library_memory_mode">修正的翻译</string>

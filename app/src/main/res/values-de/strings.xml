@@ -283,6 +283,7 @@
     <string name="settings_app_lang_follow_system">Folgen Sie dem System</string>
     <string name="settings_app_lang_zh">简体中文</string>
     <string name="settings_app_lang_en">Englisch</string>
+    <string name="settings_app_lang_ar">العربية</string>
     <string name="settings_app_lang_hint">Wirkung sofort. Sie können es auch in Systemeinstellungen ändern → Apps → Sprache.</string>
     <string name="settings_baidu_image_limit_hint">Bildlimits: längste Seite ≤ 4096px / kürzeste Seite ≥ 15px, Seitenverhältnis 1:4–4:1, Basis64 &lt; 4MB. Die 2× gehobene Vorverarbeitung verdoppelt die Bildgröße — schmale oder riesige Erfassungsbereiche treffen leicht auf den Fehler 216202.</string>
     <string name="settings_section_theme_mode">Thema</string>

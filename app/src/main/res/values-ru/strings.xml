@@ -283,6 +283,7 @@
     <string name="settings_app_lang_follow_system">Как на устройстве</string>
     <string name="settings_app_lang_zh">简体中文</string>
     <string name="settings_app_lang_en">English</string>
+    <string name="settings_app_lang_ar">العربية</string>
     <string name="settings_app_lang_hint">Вступает в силу немедленно. Вы также можете изменить его в настройках системы → Приложения → Язык.</string>
     <string name="settings_baidu_image_limit_hint">Пределы изображения: самая длинная сторона ≤ 4096px / самая короткая сторона ≥ 15px, соотношение сторон 1:4-4:1, base64 &lt; 4MB. Препроцесс 2× удваивает размер изображения - узкие или огромные области захвата легко попадают в ошибку 216202.</string>
     <string name="settings_section_theme_mode">Тема</string>

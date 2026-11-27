@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library_modes_intro">Choisissez les fonctions utiles. Chaque mode est indépendant ; vos entrées restent enregistrées quand il est désactivé.</string>
+    <string name="library_gaming_godot_pack">Glossaire jeux vidéo &amp; Godot</string>
+    <string name="library_gaming_godot_pack_body">Terminologie arabe intégrée pour les termes de jeu courants et les concepts du moteur Godot (Node, Scene, Signal, GDScript, HUD, FPS).</string>
     <string name="library_terms_mode">Mes termes</string>
     <string name="library_terms_body">Définissez la traduction des noms et termes récurrents. Un personnage de jeu garde ainsi toujours le même nom.</string>
     <string name="library_memory_mode">Traductions corrigées</string>
