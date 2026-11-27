@@ -30,7 +30,7 @@ def load_glossary() -> dict:
         data = {}
 
     merged = {}
-    for section in ("gaming", "godot"):
+    for section in ("gaming", "godot", "programming", "apps"):
         entries = data.get(section)
         if isinstance(entries, dict):
             for key, value in entries.items():

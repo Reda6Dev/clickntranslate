@@ -49,6 +49,7 @@ gui_binaries = []
 gui_hiddenimports = [
     'i18n_ar',
     'glossary_ar',
+    'in_place_overlay',
     'winrt.windows.media.ocr',
     'winrt.windows.globalization',
     'winrt.windows.graphics.imaging',

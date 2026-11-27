@@ -5258,20 +5258,66 @@ class ScreenCaptureOverlay(QWidget):
                                 dialog_parent = widget
                                 break
 
-                    result_dialog = show_translation_dialog(
-                        dialog_parent,
-                        translated_text,
-                        auto_copy=auto_copy,
-                        lang=lang,
-                        theme=theme,
-                        source_text=text,
-                        source_lang=source_code,
-                        target_lang=target_code,
-                        result_mode="area",
+                    overlay_rect = (
+                        captured_global_rect
+                        if not captured_global_rect.isNull()
+                        and captured_global_rect.width() > 0
+                        and captured_global_rect.height() > 0
+                        else global_rect
                     )
-                    if api_result is not None:
-                        result_dialog.set_window_engine(self._api_translation_engine)
-                        result_dialog._engine_override = True
+                    if config.get("in_place_region_overlay", True) and not overlay_rect.isNull():
+                        from in_place_overlay import show_in_place_translation_overlay
+
+                        def _expand_to_dialog(
+                            _dp=dialog_parent,
+                            _tt=translated_text,
+                            _lang=lang,
+                            _theme=theme,
+                            _src=text,
+                            _sc=source_code,
+                            _tc=target_code,
+                            _api=api_result,
+                            _eng=getattr(self, "_api_translation_engine", None),
+                        ):
+                            dlg = show_translation_dialog(
+                                _dp,
+                                _tt,
+                                auto_copy=False,
+                                lang=_lang,
+                                theme=_theme,
+                                source_text=_src,
+                                source_lang=_sc,
+                                target_lang=_tc,
+                                result_mode="area",
+                            )
+                            if _api is not None and dlg is not None and _eng is not None:
+                                dlg.set_window_engine(_eng)
+                                dlg._engine_override = True
+
+                        show_in_place_translation_overlay(
+                            overlay_rect,
+                            translated_text,
+                            auto_copy=auto_copy,
+                            lang=lang,
+                            theme=theme,
+                            on_expand=_expand_to_dialog,
+                            on_retranslate=retranslate_last_region,
+                        )
+                    else:
+                        result_dialog = show_translation_dialog(
+                            dialog_parent,
+                            translated_text,
+                            auto_copy=auto_copy,
+                            lang=lang,
+                            theme=theme,
+                            source_text=text,
+                            source_lang=source_code,
+                            target_lang=target_code,
+                            result_mode="area",
+                        )
+                        if api_result is not None:
+                            result_dialog.set_window_engine(self._api_translation_engine)
+                            result_dialog._engine_override = True
                     # Сохраняем переводы в историю (исходный текст и перевод)
                     save_translation_history(text, translated_text, target_code)
                 self.close()

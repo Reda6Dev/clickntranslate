@@ -285,6 +285,7 @@ DEFAULT_CONFIG = {
     "toggle_window_hotkey": DEFAULT_TOGGLE_WINDOW_HOTKEY,
     "retranslate_last_region_hotkey": "Ctrl+Shift+R",
     "gaming_godot_glossary": True,
+    "in_place_region_overlay": True,
     "last_capture_region": None,
     "hotkey_defaults_revision": HOTKEY_DEFAULTS_REVISION,
     # Modes whose result window is suppressed; the translation is copied instead.

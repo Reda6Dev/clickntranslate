@@ -2936,10 +2936,18 @@ for _scale_lang, (_caption, _hint) in {
 }.items():
     SETTINGS_TEXT[_scale_lang].update(ui_scale_caption=_caption, ui_scale_edit_hint=_hint)
 
-SETTINGS_TEXT["en"].setdefault("gaming_godot_glossary", "Gaming & Godot Glossary")
+SETTINGS_TEXT["en"].setdefault("gaming_godot_glossary", "Gaming, Godot & Tech Glossary")
 SETTINGS_TEXT["en"].setdefault(
     "gaming_godot_glossary_tooltip",
-    "Apply specialized Gaming and Godot Engine Arabic terminology fixes automatically when translating into Arabic.",
+    "Apply specialized Gaming, Godot Engine, Programming, and App UI Arabic terminology automatically when translating into Arabic.",
+)
+SETTINGS_TEXT["en"].setdefault(
+    "in_place_region_overlay",
+    "Overlay translation directly over selected text",
+)
+SETTINGS_TEXT["en"].setdefault(
+    "in_place_region_overlay_tooltip",
+    "Show the translation directly on top of the selected screen text instead of opening a separate side dialog.",
 )
 SETTINGS_TEXT["en"].setdefault("retranslate_last_region_label", "Re-translate last region:")
 register_ar_dict(SETTINGS_TEXT, AR_SETTINGS_TEXT)
@@ -8834,6 +8842,20 @@ class SettingsWindow(QWidget):
         self.freeze_screen_checkbox.setFixedHeight(fixed_height)
         self.main_layout.addWidget(self.freeze_screen_checkbox, alignment=Qt.AlignLeft)
 
+        self.main_layout.addWidget(self.gaming_godot_checkbox, alignment=Qt.AlignLeft)
+
+        self.in_place_overlay_checkbox = QCheckBox(settings_text(lang, "in_place_region_overlay"))
+        self.in_place_overlay_checkbox.setChecked(self.parent.config.get("in_place_region_overlay", True))
+        self.in_place_overlay_checkbox.setToolTip(
+            tooltip_text(settings_text(lang, "in_place_region_overlay_tooltip"))
+        )
+        self.in_place_overlay_checkbox.toggled.connect(
+            lambda state: self.auto_save_setting("in_place_region_overlay", bool(state))
+        )
+        self.in_place_overlay_checkbox.setStyleSheet("margin:0; padding:0;")
+        self.in_place_overlay_checkbox.setFixedHeight(fixed_height)
+        self.main_layout.addWidget(self.in_place_overlay_checkbox, alignment=Qt.AlignLeft)
+
         # --- конец блока чекбоксов ---
 
         # All three action rows share one grid. Separate horizontal layouts
@@ -10668,6 +10690,7 @@ class SettingsWindow(QWidget):
         self.parent.config["autostart"] = autostart_enabled
         self.parent.config["copy_translated_text"] = self.copy_translated_checkbox.isChecked()
         self.parent.config["gaming_godot_glossary"] = self.gaming_godot_checkbox.isChecked()
+        self.parent.config["in_place_region_overlay"] = self.in_place_overlay_checkbox.isChecked()
         self.parent.config["copy_history"] = self.copy_history_checkbox.isChecked()
         self.parent.config["history"] = self.history_checkbox.isChecked()
         self.parent.config["start_minimized"] = self.start_minimized_checkbox.isChecked()
