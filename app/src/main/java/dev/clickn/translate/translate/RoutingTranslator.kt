@@ -100,7 +100,15 @@ class RoutingTranslator @Inject constructor(
                 }
             }
         }
-            .map { ChineseScriptNormalizer.normalizeForTarget(it, settings.targetLang) }
+            .map {
+                val scriptNormalized = ChineseScriptNormalizer.normalizeForTarget(it, settings.targetLang)
+                dev.clickn.translate.glossary.ArabicGamingGlossary.applyIfEnabled(
+                    translatedText = scriptNormalized,
+                    targetLang = settings.targetLang,
+                    enabled = settings.gamingGodotGlossaryEnabled,
+                    sourceText = source,
+                )
+            }
 
     /** RoutingTranslator 把 prefersBatch 直接转发到当前 settings 选中的引擎。 */
     override val prefersBatch: Boolean
@@ -434,8 +442,14 @@ class RoutingTranslator @Inject constructor(
         return normalized
     }
 
-    private fun normalizePlain(text: String, settings: Settings): String =
-        ChineseScriptNormalizer.normalizeForTarget(text, settings.targetLang)
+    private fun normalizePlain(text: String, settings: Settings): String {
+        val scriptNormalized = ChineseScriptNormalizer.normalizeForTarget(text, settings.targetLang)
+        return dev.clickn.translate.glossary.ArabicGamingGlossary.applyIfEnabled(
+            translatedText = scriptNormalized,
+            targetLang = settings.targetLang,
+            enabled = settings.gamingGodotGlossaryEnabled,
+        )
+    }
 
     private fun logNormalization(
         stage: String,

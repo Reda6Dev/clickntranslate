@@ -49,6 +49,7 @@ class ClickTranslateApp : Application(), Configuration.Provider {
         // 全局未捕获异常 → 写 <filesDir>/crash/*.crash 文件。先装再读，确保 onCreate 内部
         // 后续逻辑或子模块初始化崩溃也能被记到。
         CrashRecorder.install(this)
+        dev.clickn.translate.glossary.ArabicGamingGlossary.init(this)
         // 上次启动遗留的 crash 文件 + API 30+ 的 ExitReasons（native/ANR/OOM）一并加载到
         // LogRepository，让用户在日志页就能看到上次为什么挂的。
         CrashRecorder.loadPendingCrashes(this, logRepository)

@@ -125,6 +125,7 @@ fun GlossaryScreen(
     val memories by viewModel.memories.collectAsState()
     val sourcePreservationEnabled by viewModel.sourcePreservationEnabled.collectAsState()
     val glossaryEnabled by viewModel.glossaryEnabled.collectAsState()
+    val gamingGodotGlossaryEnabled by viewModel.gamingGodotGlossaryEnabled.collectAsState()
     val memoryEnabled by viewModel.memoryEnabled.collectAsState()
     val mangaSoundsEnabled by viewModel.mangaSoundsEnabled.collectAsState()
     var selectedTab by rememberSaveable { mutableStateOf(TranslationLibraryTab.MODES) }
@@ -323,6 +324,8 @@ fun GlossaryScreen(
                     onTerms = { selectedTab = TranslationLibraryTab.TERMS },
                     onMemory = { selectedTab = TranslationLibraryTab.MEMORY },
                     onPreservation = { selectedTab = TranslationLibraryTab.PRESERVE_SOURCE },
+                    gamingGodotEnabled = gamingGodotGlossaryEnabled != false,
+                    onGamingGodotEnabled = viewModel::setGamingGodotGlossaryEnabled,
                 )
                 TranslationLibraryTab.TERMS -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),

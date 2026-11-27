@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library_modes_intro">Choose what helps your translations. Each mode is independent; your entries stay saved when it is off.</string>
+    <string name="library_gaming_godot_pack">Gaming &amp; Godot Glossary</string>
+    <string name="library_gaming_godot_pack_body">Built-in Arabic terminology for common gaming UI terms and Godot Engine concepts (Node, Scene, Signal, GDScript, HUD, FPS).</string>
     <string name="library_terms_mode">My terms</string>
     <string name="library_terms_body">Set preferred translations for names and recurring terms. Example: a game character always keeps the same name.</string>
     <string name="library_memory_mode">Corrected translations</string>

@@ -205,6 +205,7 @@ data class Settings(
     val a11yVolumeTrigger: Boolean = false,
     val translatorEngine: TranslatorEngine = TranslatorEngine.OPENAI,
     val translationGlossaryEnabled: Boolean = true,
+    val gamingGodotGlossaryEnabled: Boolean = true,
     /** Master gate for source-preservation matching; individual entry states remain untouched. */
     val sourcePreservationEnabled: Boolean = true,
     val mangaSoundEffectsEnabled: Boolean = false,

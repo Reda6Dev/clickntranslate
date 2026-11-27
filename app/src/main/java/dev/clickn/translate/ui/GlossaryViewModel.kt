@@ -69,6 +69,11 @@ class GlossaryViewModel @Inject constructor(
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    val gamingGodotGlossaryEnabled: StateFlow<Boolean?> = settingsRepository.settings
+        .map { it.gamingGodotGlossaryEnabled }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     val memoryEnabled: StateFlow<Boolean?> = settingsRepository.settings
         .map { it.translationMemoryEnabled }
         .distinctUntilChanged()
@@ -77,6 +82,12 @@ class GlossaryViewModel @Inject constructor(
     fun setGlossaryEnabled(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.update { it.copy(translationGlossaryEnabled = enabled) }
+        }
+    }
+
+    fun setGamingGodotGlossaryEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.update { it.copy(gamingGodotGlossaryEnabled = enabled) }
         }
     }
 

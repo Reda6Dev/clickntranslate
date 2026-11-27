@@ -213,6 +213,7 @@ class SettingsRepository internal constructor(
         val TranslationOutputLayout = stringPreferencesKey("translation_output_layout")
         val TranslationOutputDirection = stringPreferencesKey("translation_output_direction")
         val TranslationGlossaryEnabled = booleanPreferencesKey("translation_glossary_enabled")
+        val GamingGodotGlossaryEnabled = booleanPreferencesKey("gaming_godot_glossary_enabled")
         val SourcePreservationEnabled = booleanPreferencesKey("source_preservation_enabled")
         val MangaSoundEffectsEnabled = booleanPreferencesKey("manga_sound_effects_enabled")
         val TranslationMemoryEnabled = booleanPreferencesKey("translation_memory_enabled")
@@ -824,6 +825,7 @@ class SettingsRepository internal constructor(
             prefs[Keys.CustomBorderW] = next.customBorderWidth
             prefs[Keys.TranslatorEng] = next.translatorEngine.name
             prefs[Keys.TranslationGlossaryEnabled] = next.translationGlossaryEnabled
+            prefs[Keys.GamingGodotGlossaryEnabled] = next.gamingGodotGlossaryEnabled
             prefs[Keys.SourcePreservationEnabled] = next.sourcePreservationEnabled
             prefs[Keys.MangaSoundEffectsEnabled] = next.mangaSoundEffectsEnabled
             prefs[Keys.TranslationMemoryEnabled] = next.translationMemoryEnabled
@@ -1178,6 +1180,8 @@ class SettingsRepository internal constructor(
                 .getOrDefault(default.translatorEngine),
             translationGlossaryEnabled = this[Keys.TranslationGlossaryEnabled]
                 ?: default.translationGlossaryEnabled,
+            gamingGodotGlossaryEnabled = this[Keys.GamingGodotGlossaryEnabled]
+                ?: default.gamingGodotGlossaryEnabled,
             sourcePreservationEnabled = this[Keys.SourcePreservationEnabled]
                 ?: default.sourcePreservationEnabled,
             mangaSoundEffectsEnabled = this[Keys.MangaSoundEffectsEnabled] ?: false,

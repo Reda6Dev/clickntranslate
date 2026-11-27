@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+    <string name="library_modes_intro">اختر ما يساعدك في تحسين الترجمة. كل وضع يعمل بشكل مستقل؛ وتبقى مدخلاتك محفوظة عند إيقافه.</string>
+    <string name="library_gaming_godot_pack">قاموس الألعاب ومحرك Godot</string>
+    <string name="library_gaming_godot_pack_body">مصطلحات عربية مدمجة لتوحيد ترجمة مفاهيم الألعاب ومحرك Godot (مثل Node، Scene، Signal، GDScript، HUD، FPS).</string>
+    <string name="library_terms_mode">مصطلحاتي</string>
+    <string name="library_terms_body">حدّد ترجمات مفضلة للأسماء والمصطلحات المتكررة. مثال: احتفاظ شخصية لعبة بالاسم نفسه دائماً.</string>
+    <string name="library_memory_mode">الترجمات المصحّحة</string>
+    <string name="library_memory_body">أعد استخدام الترجمات التي صحّحتها في بطاقة النتيجة لتبقى العبارات المتكررة متسقة.</string>
+    <string name="library_preservation_mode">إبقاء النص كما هو</string>
+    <string name="library_preservation_body">أبقِ الكلمات كما تظهر على الشاشة دون ترجمة: مثل المؤثرات الصوتية أو التسميات أو الأسماء التي تضيفها بنفسك.</string>
+    <string name="library_manage_count">إدارة المدخلات (%1$d)</string>
+    <string name="library_manga_pack">المؤثرات الصوتية للمانجا اليابانية</string>
+    <string name="library_manga_pack_body">حزمة مدمجة اختيارية للمؤثرات الصوتية. تُبقي النصوص اليابانية المطابقة دون تغيير مع إبقاء القائمة الكاملة خارج قاموسك الخاص.</string>
+    <string name="setup_simple_appearance">اختر مظهراً مريحاً. يمكنك تعديله لاحقاً من الإعدادات.</string>
+    <string name="setup_simple_languages">اختر اللغة التي تقرأها. الكشف التلقائي عن لغة المصدر يكفي عادةً.</string>
+    <string name="setup_simple_usage_title">طريقة الترجمة</string>
+    <string name="setup_simple_usage_body">الشاشة: ابدأ الالتقاط، وافتح تطبيقاً أو لعبة أخرى، ثم اضغط على الزر العائم. اضغط مطولاً للتحديد وبقية الإجراءات. وتعمل ترجمة النصوص والصور من داخل التطبيق مباشرة.</string>
+    <string name="floating_keep_visible">إبقاء الزر ظاهراً</string>
+    <string name="floating_keep_visible_body">عند الإيقاف: يختفي الزر بعد 45 ثانية من الخمول أو عند إغلاق بطاقة الترجمة، ويمكنك إعادته من إشعار الالتقاط. وتُغلق البطاقات بعد القراءة بينما التثبيت يبقيها مفتوحة.</string>
+    <string name="floating_show_button">إظهار الزر</string>
+    <string name="overlay_pin">تثبيت</string>
+    <string name="overlay_unpin">إلغاء التثبيت</string>
+    <string name="ocr_empty_capture_help">المنطقة الملتقطة فارغة أو محمية. اسمح بالتقاط الشاشة كاملة ثم أعد المحاولة. يمكنك أيضاً مشاركة النص مع Clickn.</string>
+    <string name="ocr_no_text_help">لم يتم التعرف على أي نص. حدّد منطقة أكبر وتأكد من لغة التعرف (OCR). للغات السيريلية اختر محرك OCR يدعمها أو شارك النص مع Clickn.</string>
+    <string name="logo_original">الأصلي</string>
+    <string name="logo_ocean">محيط</string>
+    <string name="logo_mint">نعناعي</string>
+    <string name="logo_sunset">غروب</string>
+    <string name="logo_choices_body">اختر شعار ClicknTranslate للشاشة الرئيسية. قد يستغرق النظام لحظة لتحديث الأيقونة.</string>
+</resources>

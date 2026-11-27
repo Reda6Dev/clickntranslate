@@ -16,11 +16,15 @@ internal fun GlossaryModesPane(terms: Boolean, memory: Boolean, preservation: Bo
     onTermsEnabled: (Boolean) -> Unit, onMemoryEnabled: (Boolean) -> Unit,
     onPreservationEnabled: (Boolean) -> Unit,
     onTerms: () -> Unit, onMemory: () -> Unit, onPreservation: () -> Unit,
+    gamingGodotEnabled: Boolean = true,
+    onGamingGodotEnabled: (Boolean) -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.library_modes_intro), style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
+        GlossaryModeCard(R.string.library_gaming_godot_pack, R.string.library_gaming_godot_pack_body,
+            gamingGodotEnabled, onGamingGodotEnabled, null)
         GlossaryModeCard(R.string.translation_library_terms_tab, R.string.library_terms_body, terms,
             onTermsEnabled, onTerms, termCount)
         GlossaryModeCard(R.string.translation_library_memory_tab, R.string.library_memory_body, memory,
