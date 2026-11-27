@@ -82,7 +82,7 @@ data class Settings(
     val captureRegionBorderWidthDp: Int = DEFAULT_CAPTURE_REGION_BORDER_WIDTH_DP,
     val captureRegionBorderStyle: CaptureRegionBorderStyle = CaptureRegionBorderStyle.SOLID,
     val captureRegionAdjustmentEnabled: Boolean = false,
-    val overlayStyleMode: OverlayStyleMode = OverlayStyleMode.FIXED,
+    val overlayStyleMode: OverlayStyleMode = OverlayStyleMode.ADAPTIVE,
     val overlayTextSizeSp: Int = 14,
     val overlayTextStyle: OverlayTextStyle = OverlayTextStyle(),
     val overlayAlpha: Float = 0.85f,
@@ -357,7 +357,7 @@ data class Settings(
     /** 划词翻译：选框后进入精确调整阶段（显示 8 个 handle）再点翻译；关闭则松手即翻译。 */
     val wordSelectPreciseAdjust: Boolean = true,
     /** 划词翻译：开启 = 弹翻译卡片；关闭 = 走全屏叠加显示管线（译文覆盖在原文位置）。 */
-    val wordSelectCardMode: Boolean = true,
+    val wordSelectCardMode: Boolean = false,
     /** Only extract selected text into the shared card; never invoke a translator. */
     val wordSelectExtractOnly: Boolean = false,
     /** 划词翻译：记住上次的选框位置，下次打开时自动预填。 */
@@ -615,7 +615,7 @@ data class TranslationPreset(
     val translationBlockInteractionMode: TranslationBlockInteractionMode =
         TranslationBlockInteractionMode.COPY_BUTTON,
     val overlayPlacement: OverlayPlacement = OverlayPlacement.OVERLAP,
-    val overlayStyleMode: OverlayStyleMode = OverlayStyleMode.FIXED,
+    val overlayStyleMode: OverlayStyleMode = OverlayStyleMode.ADAPTIVE,
     val overlayTheme: OverlayTheme = OverlayTheme.CLASSIC_DARK,
     val customBgColor: Int = 0xE6000000.toInt(),
     val customFgColor: Int = 0xFFFFFFFF.toInt(),

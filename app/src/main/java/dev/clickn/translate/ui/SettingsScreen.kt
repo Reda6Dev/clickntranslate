@@ -726,7 +726,7 @@ fun SettingsScreen(
         mutableStateOf(InputTranslationDoubleAction.FULL_SCREEN)
     }
     var wordSelectPreciseAdjust by remember { mutableStateOf(true) }
-    var wordSelectCardMode by remember { mutableStateOf(true) }
+    var wordSelectCardMode by remember { mutableStateOf(false) }
     var wordSelectExtractOnly by remember { mutableStateOf(false) }
     var wordSelectRememberRegion by remember { mutableStateOf(false) }
     var floatingWindowAutoHideWhenObstructing by remember { mutableStateOf(false) }

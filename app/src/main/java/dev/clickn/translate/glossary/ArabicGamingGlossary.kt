@@ -78,7 +78,7 @@ object ArabicGamingGlossary {
     private fun parseJson(raw: String): LoadedGlossary {
         val root = JSONObject(raw)
         val merged = LinkedHashMap<String, String>()
-        for (section in listOf("gaming", "godot")) {
+        for (section in listOf("gaming", "godot", "programming", "apps")) {
             val obj = root.optJSONObject(section) ?: continue
             val keys = obj.keys()
             while (keys.hasNext()) {
