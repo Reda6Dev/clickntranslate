@@ -1,4 +1,4 @@
-<div dir="rtl">
+﻿<div dir="rtl">
 
 <h1 align="center">Click’n’Translate لأندرويد — النسخة العربية للألعاب وGodot</h1>
 
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar2">
+  <a href="https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar3">
     <img src="https://img.shields.io/github/v/release/Reda6Dev/clickntranslate?style=flat&amp;label=%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&amp;color=73529a" alt="أحدث إصدار">
   </a>
   &nbsp;&nbsp;
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar2/ClicknTranslate-1.8.2-ar2-android-arm64.apk">تحميل ملف APK (ARM64)</a></strong>
+  <strong><a href="https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar3/ClicknTranslate-1.8.2-ar2-android-arm64.apk">تحميل ملف APK (ARM64)</a></strong>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/Reda6Dev/clickntranslate/tree/main">نسخة ويندوز (فرع main)</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -43,8 +43,8 @@
 
 ## <a name="requirements"></a>التحميل والمتطلبات
 
-- تحميل الحزمة الجاهزة من [صفحة الإصدار `v1.8.2-ar2`](https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar2):
-  [`ClicknTranslate-1.8.2-ar2-android-arm64.apk`](https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar2/ClicknTranslate-1.8.2-ar2-android-arm64.apk)
+- تحميل الحزمة الجاهزة من [صفحة الإصدار `v1.8.2-ar3`](https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar3):
+  [`ClicknTranslate-1.8.2-ar2-android-arm64.apk`](https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar3/ClicknTranslate-1.8.2-ar2-android-arm64.apk)
 - **المتطلبات:** جهاز أندرويد يعمل بنظام **Android 8.0 (API 26)** أو أحدث وبمعمارية **64-bit (`arm64-v8a`)** (لا يعمل على الأجهزة 32-بت `armeabi-v7a`). تشغيل نماذج LLM المحلية يتطلب **Android 13+**.
 
 ---
