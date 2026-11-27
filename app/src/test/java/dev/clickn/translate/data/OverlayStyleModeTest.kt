@@ -39,8 +39,8 @@ class OverlayStyleModeTest {
 
     @Test
     fun defaults_preserveExistingFixedStyleBehavior() {
-        assertEquals(OverlayStyleMode.FIXED, Settings().overlayStyleMode)
-        assertEquals(OverlayStyleMode.FIXED, TranslationPreset(id = "id", name = "name").overlayStyleMode)
+        assertEquals(OverlayStyleMode.ADAPTIVE, Settings().overlayStyleMode)
+        assertEquals(OverlayStyleMode.ADAPTIVE, TranslationPreset(id = "id", name = "name").overlayStyleMode)
     }
 
     @Test

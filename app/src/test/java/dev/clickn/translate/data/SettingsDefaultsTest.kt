@@ -46,7 +46,7 @@ class SettingsDefaultsTest {
         val settings = Settings()
         listOf(
             Case("precise adjustment", settings.wordSelectPreciseAdjust, true),
-            Case("translation card", settings.wordSelectCardMode, true),
+            Case("translation card", settings.wordSelectCardMode, false),
             Case("remember selection", settings.wordSelectRememberRegion, false),
         ).forEach { case ->
             assertEquals(case.name, case.expected, case.actual)
