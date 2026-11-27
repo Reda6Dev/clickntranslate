@@ -1,49 +1,73 @@
-# Click’n’Translate для Android
+<div dir="rtl">
 
-Перевод экрана, текста и фотографий в одном приложении.
+<h1 align="center">Click’n’Translate لأندرويد — النسخة العربية للألعاب وGodot</h1>
 
-[English](README.en.md) · [Сайт](https://clickn.dev) · [Telegram](https://t.me/jabrail_digital)
+<p align="center">
+  <strong>ترجمة فورية للشاشة والنصوص والصور داخل تطبيق واحد مع دعم كامل للعربية وRTL</strong>
+</p>
 
-[Скачать подписанный APK 1.8.2](artifacts/android/README.md) · [Маскоты, первый запуск и подпись](docs/android-1.8.2.md) · [Режимы и ограничения](docs/android-preview-v2.md).
+<p align="center">
+  <a href="https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar2">
+    <img src="https://img.shields.io/github/v/release/Reda6Dev/clickntranslate?style=flat&amp;label=%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&amp;color=73529a" alt="أحدث إصدار">
+  </a>
+  &nbsp;&nbsp;
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/%D8%A7%D9%84%D8%B1%D8%AE%D8%B5%D8%A9-GPLv3-blue" alt="رخصة GNU GPLv3">
+  </a>
+</p>
 
-## Android 1.8.2 — подготовка к выпуску
+<p align="center">
+  <strong><a href="https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar2/ClicknTranslate-1.8.2-ar2-android-arm64.apk">تحميل ملف APK (ARM64)</a></strong>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/Reda6Dev/clickntranslate/tree/main">نسخة ويندوز (فرع main)</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#features">المميزات</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#build">البناء من المصدر</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#credits">الحقوق والترخيص</a>
+</p>
 
-- Четыре раздела: **Экран**, **Текст**, **История**, **Настройки**.
-- Крупная кнопка запуска, видимая пара языков и быстрый выбор сервиса.
-- Семь тем с миниатюрами, включая бумажные день, ночь и Nord; пять цветовых акцентов.
-- Интерфейс на русском, английском, немецком, французском, испанском и китайском.
-- Google, Lingva, MyMemory и LibreTranslate; дополнительные API-сервисы и офлайн-модели.
-- Текстовый перевод с копированием, отправкой результата и локальной историей до 50 записей.
-- Перевод фото из галереи и системного меню «Поделиться».
-- Три шага первого запуска: язык интерфейса, тема, затем языки перевода и краткая инструкция.
-- Глоссарий по режимам; набор японских звуков включается отдельно.
-- Пять статичных персонажей: Честер-кот, Док, Блинчик, Раф и Лола; свои картинки для плавающей кнопки.
-- Карточка и кнопка скрываются после чтения; закрепление оставляет результат открытым.
-- Расширенные настройки OCR, моделей, озвучивания, словарей, глоссария и плавающей кнопки.
+---
 
-Требуется Android 8.0+ и 64-битное ARM-устройство. Локальные LLM доступны с Android 13. Для основного режима права root не нужны.
+## <a name="features"></a>المميزات الرئيسية (Android 1.8.2)
 
-## Первый запуск
+- **أربعة أقسام متكاملة:** **الشاشة**، **النص**، **السجل**، و**الإعدادات**.
+- **تعريب كامل ودعم RTL:** واجهة عربية شاملة (`values-ar`) مع خيار **العربية** في معالج الإعداد الأول وإعدادات لغة التطبيق، وتفعيل `supportsRtl="true"`.
+- **قاموس الألعاب وGodot المدمج (`assets/glossary_ar.json`):** تحسين ترجمة مصطلحات الألعاب ومحرك **Godot Engine** (مثل `Node`, `Scene`, `Signal`, `GDScript`, `HUD`, `FPS`) مع مفتاح تشغيل/إيقاف مستقل داخل شاشة **أنماط القاموس (Glossary Modes)**.
+- **ترجمة الشاشة والزر العائم:** التقاط المنطقة المحددة أو الشاشة كاملة، الترجمة التلقائية المستمرة أثناء اللعب أو القراءة، وإمكانية تثبيت بطاقة الترجمة أو إخفائها بعد القراءة.
+- **ترجمة النصوص والصور والمشاركة:** ترجمة النصوص مباشرة مع سجل محلي حتى 50 عملية، وترجمة الصور من المعرض أو عبر قائمة «مشاركة» من تطبيقات المحادثة والمتصفح دون الحاجة لصلاحية التقاط الشاشة.
+- **مرونة محركات الترجمة وOCR:** يدعم Google وLingva وMyMemory وLibreTranslate ومفاتيح API مخصصة ونماذج محلية دون إنترنت، إلى جانب PP-OCR وML Kit، مع 7 سمات بصرية و5 شخصيات للزر العائم.
 
-При первом запуске выбери язык интерфейса, затем тему по миниатюре и пару языков перевода. Мастер сохраняет ранее выбранный сервис. На новой установке используется Google. Разрешение «Поверх других приложений» и согласие на захват запрашиваются при запуске перевода экрана; остальные проверки доступны на главном экране и в настройках.
+---
 
-Google работает без ключа. MyMemory требует указать язык оригинала. Lingva позволяет настроить сервер; LibreTranslate — сервер и необязательный ключ. Проверка соединения отправляет пробную фразу выбранному сервису. API-ключи сохраняются через защищённое хранилище приложения.
+## <a name="requirements"></a>التحميل والمتطلبات
 
-OCR по умолчанию распознаёт латиницу, китайский, японский и корейский текст. Для других письменностей выбери подходящий OCR. Скачай выбранные офлайн-модели до использования. Названия языков перевода доступны для всех поддерживаемых языков; конкретные языки зависят от выбранного сервиса.
+- تحميل الحزمة الجاهزة من [صفحة الإصدار `v1.8.2-ar2`](https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar2):
+  [`ClicknTranslate-1.8.2-ar2-android-arm64.apk`](https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar2/ClicknTranslate-1.8.2-ar2-android-arm64.apk)
+- **المتطلبات:** جهاز أندرويد يعمل بنظام **Android 8.0 (API 26)** أو أحدث وبمعمارية **64-bit (`arm64-v8a`)** (لا يعمل على الأجهزة 32-بت `armeabi-v7a`). تشغيل نماذج LLM المحلية يتطلب **Android 13+**.
 
-Справка в правом верхнем углу повторно открывает мастер настройки. Перевод текста и фото работает без разрешения на захват экрана. Сообщение из Telegram можно передать через «Поделиться → Clickn» без OCR. История текста хранится локально, исключена из резервного копирования и удаляется кнопкой в разделе «История».
+---
 
-## Сборка и проверка
+## <a name="build"></a>البناء من الكود المصدري
 
-Нужны JDK 17, Android SDK 35, Build Tools 35.0.0, NDK 26.1.10909125 и CMake 3.22.1. Укажи путь к SDK в `local.properties` (см. `local.properties.example`).
+يتطلب JDK 17 وAndroid SDK 35 وBuild Tools `35.0.0` وNDK `26.1.10909125` وCMake `3.22.1` (حدد `sdk.dir` داخل `local.properties`):
 
 ```bash
+git clone --branch android https://github.com/Reda6Dev/clickntranslate.git
+cd clickntranslate
 git submodule update --init --recursive
-./gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest --continue
+./gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
 ```
 
-В Windows используй `gradlew.bat`. APK: `app/build/outputs/apk/debug/app-debug.apk`. Android package: `dev.clickn.translate`; debug package: `dev.clickn.translate.debug`.
+على نظام Windows استخدم `gradlew.bat` (مع وجود أدوات C++ عند تفعيل `GGML_VULKAN`). فرع `android` مخصّص لنسخة أندرويد، بينما تتوفر نسخة الحاسوب المكتبية في فرع [`main`](https://github.com/Reda6Dev/clickntranslate/tree/main).
 
-Ветка `android` предназначена для разработки и ручного тестирования. Автоматическая публикация релизов отключена. Настольная версия развивается в `main`.
+---
 
-[Настройка и режимы](docs/android-setup.md) · [Проверки и ограничения](docs/android-testing.md) · [Разработка](CONTRIBUTING.md)
+## <a name="credits"></a>الحقوق والترخيص
+
+- المشروع الأصلي: [jabrailkhalil/clickntranslate](https://github.com/jabrailkhalil/clickntranslate) للمطور **jabrailkhalil**.
+- تعريب واجهة أندرويد وإضافة قاموس الألعاب وGodot: **Reda6Dev (2026)**.
+- هذا المشروع مرخّص بموجب رخصة البرمجيات الحرة **GNU General Public License v3.0 (GPLv3)** — راجع ملف [LICENSE](LICENSE) للتفاصيل الكاملة.
+
+</div>
