@@ -1,4 +1,4 @@
-<div dir="rtl">
+﻿<div dir="rtl">
 
 <p align="center">
   <img src="src/icons/icon.png" alt="Click'n'Translate Arabic Gaming Edition" width="76" height="76">
@@ -52,15 +52,15 @@
 
 ---
 
-## <a name="download"></a>التحميل والتشغيل (الإصدار `v1.8.2-ar2`)
+## <a name="download"></a>التحميل والتشغيل (الإصدار `v1.8.2-ar3`)
 
-1. افتح صفحة [الإصدارات (v1.8.2-ar2)](https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar2).
+1. افتح صفحة [الإصدارات (v1.8.2-ar3)](https://github.com/Reda6Dev/clickntranslate/releases/tag/v1.8.2-ar3).
 2. اختر الحزمة المناسبة لجهازك:
 
 | المنصة | الملف | طريقة التشغيل والمتطلبات |
 | --- | --- | --- |
-| **Windows (x64)** | [`ClicknTranslate-1.8.2-ar2-windows-portable-x64.zip`](https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar2/ClicknTranslate-1.8.2-ar2-windows-portable-x64.zip) | نسخة محمولة جاهزة مع نماذج ONNX OCR: فك الضغط وشغّل `ClicknTranslate.exe` مباشرة |
-| **Android (ARM64)** | [`ClicknTranslate-1.8.2-ar2-android-arm64.apk`](https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar2/ClicknTranslate-1.8.2-ar2-android-arm64.apk) | يتطلب هاتفاً بمعمارية **64-bit (`arm64-v8a`)** ونظام **Android 8.0+** (نماذج LLM المحلية تتطلب **Android 13+**) |
+| **Windows (x64)** | [`ClicknTranslate-1.8.2-ar2-windows-portable-x64.zip`](https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar3/ClicknTranslate-1.8.2-ar2-windows-portable-x64.zip) | نسخة محمولة جاهزة مع نماذج ONNX OCR: فك الضغط وشغّل `ClicknTranslate.exe` مباشرة |
+| **Android (ARM64)** | [`ClicknTranslate-1.8.2-ar2-android-arm64.apk`](https://github.com/Reda6Dev/clickntranslate/releases/download/v1.8.2-ar3/ClicknTranslate-1.8.2-ar2-android-arm64.apk) | يتطلب هاتفاً بمعمارية **64-bit (`arm64-v8a`)** ونظام **Android 8.0+** (نماذج LLM المحلية تتطلب **Android 13+**) |
 
 ---
 
